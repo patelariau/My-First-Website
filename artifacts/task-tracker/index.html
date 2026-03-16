@@ -776,10 +776,12 @@
   }
 
   /* ─── Init ───────────────────────────────────────────────────────────────── */
-  expanded.add(toKey(new Date())); /* open today by default */
+  weekDays().forEach(d => expanded.add(toKey(d))); /* open all days by default */
 
-  document.getElementById('prevWeek').addEventListener('click', () => { weekOffset--; renderAll(); });
-  document.getElementById('nextWeek').addEventListener('click', () => { weekOffset++; renderAll(); });
+  function expandCurrentWeek() { weekDays().forEach(d => expanded.add(toKey(d))); }
+
+  document.getElementById('prevWeek').addEventListener('click', () => { weekOffset--; expandCurrentWeek(); renderAll(); });
+  document.getElementById('nextWeek').addEventListener('click', () => { weekOffset++; expandCurrentWeek(); renderAll(); });
 
   load();
   renderAll();
