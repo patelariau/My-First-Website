@@ -10,28 +10,28 @@
   <style>
     /* ─── Variables ─────────────────────────────────────────────────────────── */
     :root {
-      --pink:          #7DCBA8;
-      --pink-dark:     #55b08a;
-      --pink-pale:     #dff5ec;
-      --pink-ultra:    #f0faf5;
-      --blue:          #85C4E8;
-      --blue-dark:     #4fa8d8;
-      --blue-pale:     #ddf0fb;
-      --green:         #A8DEC8;
-      --green-dark:    #6ec4a4;
-      --green-pale:    #e4f8f0;
+      --pink:          #9EDBC0;
+      --pink-dark:     #6ec4a4;
+      --pink-pale:     #e8f8f2;
+      --pink-ultra:    #f4fcf8;
+      --blue:          #A8D8F4;
+      --blue-dark:     #72bce8;
+      --blue-pale:     #e4f4fd;
+      --green:         #B8E8D4;
+      --green-dark:    #82ceb4;
+      --green-pale:    #edfaf4;
 
-      --bg:            #F5FBF8;
+      --bg:            #F2FAF6;
       --bg-card:       #ffffff;
-      --border:        #cce8da;
-      --text:          #1e3428;
-      --text-muted:    #5a8a70;
-      --text-sub:      #8abaa0;
-      --done-text:     #9ac8b0;
+      --border:        #c8eada;
+      --text:          #2a4838;
+      --text-muted:    #6a9a80;
+      --text-sub:      #9ac8b0;
+      --done-text:     #aad4be;
 
-      --shadow-card:   0 4px 18px rgba(100,190,150,0.14);
-      --shadow-btn:    0 4px 14px rgba(100,190,150,0.35);
-      --shadow-day:    0 3px 16px rgba(100,180,220,0.14);
+      --shadow-card:   0 3px 14px rgba(120,200,170,0.12);
+      --shadow-btn:    0 4px 14px rgba(120,200,170,0.30);
+      --shadow-day:    0 3px 14px rgba(120,190,230,0.12);
 
       --radius-card:   16px;
       --radius-pill:   99px;
@@ -83,7 +83,7 @@
     /* ─── App ───────────────────────────────────────────────────────────────── */
     .app {
       width: 100%;
-      max-width: 660px;
+      max-width: 900px;
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -172,9 +172,14 @@
 
     /* ─── Day Accordion ─────────────────────────────────────────────────────── */
     .day-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 560px) {
+      .day-list { grid-template-columns: 1fr; }
     }
 
     .day-card {
@@ -424,10 +429,10 @@
       text-transform: uppercase;
     }
 
-    .cat-tag.work     { color: #2a7a58; background: #d4f0e4; }
-    .cat-tag.school   { color: #2060a0; background: #d4eaf8; }
-    .cat-tag.personal { color: #488870; background: #c8ece0; }
-    .cat-tag.other    { color: #3878a0; background: #cce4f4; }
+    .cat-tag.work     { color: #3a8a68; background: #c8f0e0; }
+    .cat-tag.school   { color: #3070b0; background: #c8e4f8; }
+    .cat-tag.personal { color: #5098a0; background: #c0ecf4; }
+    .cat-tag.other    { color: #5880b0; background: #ccd8f4; }
 
     @media (prefers-color-scheme: dark) {
       .cat-tag.work     { color: #70d8a8; background: #0e2a1a; }
@@ -435,6 +440,29 @@
       .cat-tag.personal { color: #80c8b0; background: #102820; }
       .cat-tag.other    { color: #70b0d8; background: #0e2030; }
     }
+
+    /* Custom category input (shown when Other is selected) */
+    .custom-cat-input {
+      display: none;
+      width: 100%;
+      padding: 7px 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+      margin-top: 6px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .custom-cat-input::placeholder { color: var(--text-sub); font-weight: 500; }
+    .custom-cat-input:focus {
+      border-color: var(--blue-dark);
+      box-shadow: 0 0 0 3px rgba(168,216,244,0.25);
+    }
+    .custom-cat-input.visible { display: block; }
 
     /* Delete button */
     .task-del {
@@ -563,11 +591,15 @@
   }
 
   /* ─── Actions ────────────────────────────────────────────────────────────── */
-  function addTask(dateKey, text, category) {
+  function addTask(dateKey, text, category, customLabel) {
     text = text.trim();
     if (!text) return;
     if (!tasks[dateKey]) tasks[dateKey] = [];
-    tasks[dateKey].push({ id: uid(), text, category, done: false });
+    const task = { id: uid(), text, category, done: false };
+    if (category === 'other' && customLabel && customLabel.trim()) {
+      task.customLabel = customLabel.trim();
+    }
+    tasks[dateKey].push(task);
     save();
     renderAll();
   }
@@ -665,22 +697,38 @@
         select.appendChild(opt);
       });
 
+      /* Custom label input (shown only when "Other" is selected) */
+      const customInput = document.createElement('input');
+      customInput.type        = 'text';
+      customInput.className   = 'custom-cat-input';
+      customInput.placeholder = 'Label it… (e.g. Fitness)';
+      customInput.maxLength   = 40;
+
+      select.addEventListener('change', () => {
+        customInput.classList.toggle('visible', select.value === 'other');
+        if (select.value === 'other') customInput.focus();
+        else customInput.value = '';
+      });
+
       const btn = document.createElement('button');
       btn.className   = 'add-btn';
       btn.textContent = '+ Add';
 
       const submit = () => {
-        addTask(key, input.value, select.value);
+        addTask(key, input.value, select.value, customInput.value);
         input.value = '';
+        customInput.value = '';
         input.focus();
       };
       btn.addEventListener('click', submit);
       input.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      customInput.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
 
       addRow.appendChild(input);
       addRow.appendChild(select);
       addRow.appendChild(btn);
       body.appendChild(addRow);
+      body.appendChild(customInput);
 
       /* Task list */
       if (list.length === 0) {
@@ -694,7 +742,8 @@
           row.className = 'task-row' + (task.done ? ' done' : '');
 
           const catObj  = CATEGORIES.find(c => c.key === task.category) || CATEGORIES[3];
-          const tagHtml = `<span class="cat-tag ${esc(task.category)}">${esc(catObj.label)}</span>`;
+          const tagLabel = (task.category === 'other' && task.customLabel) ? task.customLabel : catObj.label;
+          const tagHtml = `<span class="cat-tag ${esc(task.category)}">${esc(tagLabel)}</span>`;
 
           row.innerHTML = `
             <span class="task-check">&#10003;</span>
