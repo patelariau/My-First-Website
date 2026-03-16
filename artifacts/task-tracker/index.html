@@ -10,60 +10,57 @@
   <style>
     /* ─── CSS Variables ─────────────────────────────────────────────────────── */
     :root {
-      --accent:          #6B956B;
-      --accent-light:    #8FB48F;
-      --accent-pale:     #C8DEC8;
-      --accent-pastel:   #E4F0E4;
+      --accent:         #6B956B;
+      --accent-light:   #8FB48F;
+      --accent-pale:    #C8DEC8;
+      --accent-pastel:  #E4F0E4;
 
-      --bg:              #fafcfa;
-      --bg-card:         #f3f8f3;
-      --bg-day:          #ffffff;
-      --bg-day-header:   #EDF5ED;
-      --border:          #D4E4D4;
-      --border-light:    #E6F0E6;
-      --text:            #2a3a2a;
-      --text-muted:      #6a7e6a;
-      --text-label:      #4a604a;
-      --done-text:       #9aac9a;
-      --bar-bg:          #DAECda;
-      --shadow:          0 2px 14px rgba(80,120,80,0.10);
-      --shadow-day:      0 1px 6px rgba(80,120,80,0.08);
+      --bg:             #fafcfa;
+      --bg-card:        #f3f8f3;
+      --bg-day:         #ffffff;
+      --bg-day-header:  #EDF5ED;
+      --border:         #D4E4D4;
+      --border-light:   #E6F0E6;
+      --text:           #2a3a2a;
+      --text-muted:     #6a7e6a;
+      --text-label:     #4a604a;
+      --done-text:      #9aac9a;
+      --bar-bg:         #DAECda;
+      --shadow-day:     0 1px 6px rgba(80,120,80,0.08);
+      --radius:         14px;
+      --radius-sm:      8px;
+      --radius-pill:    99px;
+      --transition:     0.2s ease;
 
-      --radius:          14px;
-      --radius-sm:       8px;
-      --radius-pill:     99px;
-      --transition:      0.2s ease;
-
-      /* Category accent colors */
-      --cat-work:        #A8C5A0;
-      --cat-work-bg:     #EDF5EB;
-      --cat-school:      #A0B8CC;
-      --cat-school-bg:   #EBF2F7;
-      --cat-personal:    #C4A8C0;
-      --cat-personal-bg: #F5EDF4;
-      --cat-other:       #C4BCA0;
-      --cat-other-bg:    #F5F2EB;
+      /* Category tag colors */
+      --tag-work:       #6B9A6B;
+      --tag-work-bg:    #E2F0E2;
+      --tag-school:     #5A84AA;
+      --tag-school-bg:  #E2EEF5;
+      --tag-personal:   #9A6BA0;
+      --tag-personal-bg:#F0E4F2;
+      --tag-other:      #8A7A5A;
+      --tag-other-bg:   #F2EEE2;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg:              #131a13;
-        --bg-card:         #1a231a;
-        --bg-day:          #1e281e;
-        --bg-day-header:   #222e22;
-        --border:          #2e402e;
-        --border-light:    #263026;
-        --text:            #e0eee0;
-        --text-muted:      #7a987a;
-        --text-label:      #9ab49a;
-        --done-text:       #4a644a;
-        --bar-bg:          #243024;
-        --shadow:          0 2px 14px rgba(0,0,0,0.4);
-        --shadow-day:      0 1px 6px rgba(0,0,0,0.3);
-        --cat-work-bg:     #1e2c1a;
-        --cat-school-bg:   #1a222c;
-        --cat-personal-bg: #271a26;
-        --cat-other-bg:    #27251a;
+        --bg:             #131a13;
+        --bg-card:        #1a231a;
+        --bg-day:         #1e281e;
+        --bg-day-header:  #222e22;
+        --border:         #2e402e;
+        --border-light:   #263026;
+        --text:           #e0eee0;
+        --text-muted:     #7a987a;
+        --text-label:     #9ab49a;
+        --done-text:      #4a644a;
+        --bar-bg:         #243024;
+        --shadow-day:     0 1px 6px rgba(0,0,0,0.3);
+        --tag-work-bg:    #1e2e1e;
+        --tag-school-bg:  #1a2230;
+        --tag-personal-bg:#281a2c;
+        --tag-other-bg:   #2a2618;
       }
     }
 
@@ -84,20 +81,19 @@
     /* ─── App Container ─────────────────────────────────────────────────────── */
     .app {
       width: 100%;
-      max-width: 680px;
+      max-width: 660px;
       display: flex;
       flex-direction: column;
       gap: 22px;
     }
 
-    /* ─── Header ─────────────────────────────────────────────────────────────── */
+    /* ─── Header ────────────────────────────────────────────────────────────── */
     .header { display: flex; flex-direction: column; gap: 4px; }
 
     .header h1 {
-      font-family: 'Cormorant SC', 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Cormorant SC', Georgia, serif;
       font-size: 2rem;
       font-weight: 600;
-      color: var(--text);
       letter-spacing: 0.04em;
     }
 
@@ -115,7 +111,6 @@
       height: 5px;
       overflow: hidden;
     }
-
     .progress-bar {
       height: 100%;
       background: var(--accent);
@@ -129,7 +124,6 @@
       align-items: center;
       gap: 10px;
     }
-
     .week-label {
       flex: 1;
       text-align: center;
@@ -139,7 +133,6 @@
       color: var(--text-muted);
       letter-spacing: 0.06em;
     }
-
     .nav-btn {
       background: var(--bg-day-header);
       border: 1px solid var(--border);
@@ -152,10 +145,9 @@
       cursor: pointer;
       color: var(--text-label);
       font-size: 1.1rem;
-      transition: background var(--transition), border-color var(--transition), color var(--transition);
       flex-shrink: 0;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
     }
-
     .nav-btn:hover {
       background: var(--accent);
       border-color: var(--accent);
@@ -175,15 +167,13 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow-day);
       overflow: hidden;
-      transition: border-color var(--transition), box-shadow var(--transition);
+      transition: border-color var(--transition);
     }
-
     .day-card.is-today {
       border-color: var(--accent-pale);
-      box-shadow: 0 2px 16px rgba(80,140,80,0.14);
     }
 
-    /* Day header row — click to expand/collapse */
+    /* Clickable header row */
     .day-header {
       display: flex;
       align-items: center;
@@ -194,36 +184,25 @@
       user-select: none;
       transition: background var(--transition);
     }
-
-    .day-card.is-today .day-header {
-      background: var(--accent-pastel);
-    }
-
-    .day-header:hover {
-      background: var(--accent-pale);
-    }
-
-    .day-header .day-label {
-      flex: 1;
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
+    .day-card.is-today .day-header { background: var(--accent-pastel); }
+    .day-header:hover { background: var(--accent-pale); }
 
     .day-name {
       font-family: 'Cormorant SC', serif;
       font-size: 1.05rem;
       font-weight: 600;
-      color: var(--text);
       letter-spacing: 0.06em;
+      color: var(--text);
     }
-
     .day-date {
       font-size: 0.9rem;
       font-style: italic;
       color: var(--text-muted);
+      flex: 1;
+      margin-left: 8px;
     }
 
+    /* Small info badge (task count or "Today") */
     .day-badge {
       font-size: 0.78rem;
       font-style: italic;
@@ -234,11 +213,14 @@
       padding: 1px 10px;
       white-space: nowrap;
     }
-
     .day-card.is-today .day-badge {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
+      font-style: normal;
+      font-family: 'Cormorant SC', serif;
+      font-weight: 500;
+      letter-spacing: 0.04em;
     }
 
     .day-chevron {
@@ -247,71 +229,85 @@
       transition: transform var(--transition);
       line-height: 1;
     }
+    .day-card.expanded .day-chevron { transform: rotate(180deg); }
 
-    .day-card.expanded .day-chevron {
-      transform: rotate(180deg);
-    }
-
-    /* Day body — hidden when collapsed */
+    /* Collapsible body */
     .day-body {
       display: none;
       flex-direction: column;
-      padding: 16px 18px;
-      gap: 14px;
+      padding: 14px 18px 16px;
+      gap: 6px;
     }
+    .day-card.expanded .day-body { display: flex; }
 
-    .day-card.expanded .day-body {
+    /* ─── Add Task Row ───────────────────────────────────────────────────────── */
+    .add-row {
       display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
-    /* ─── Category Sections ─────────────────────────────────────────────────── */
-    .category-section {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .task-input {
+      flex: 1;
+      min-width: 140px;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.95rem;
+      font-style: italic;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .task-input::placeholder { color: var(--text-muted); font-style: italic; }
+    .task-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(107,149,107,0.15);
     }
 
-    .category-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .cat-select {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      color: var(--text-label);
+      font-family: 'Cormorant SC', Georgia, serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      outline: none;
+      cursor: pointer;
+      transition: border-color var(--transition);
+      /* Remove default arrow on some browsers for a cleaner look */
+      appearance: auto;
     }
+    .cat-select:focus { border-color: var(--accent); }
 
-    .category-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .category-title {
+    .add-btn {
+      padding: 7px 18px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #fff;
       font-family: 'Cormorant SC', serif;
       font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
-      color: var(--text-label);
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
     }
-
-    .category-rule {
-      flex: 1;
-      height: 1px;
-      background: var(--border-light);
+    .add-btn:hover {
+      background: var(--accent-light);
+      box-shadow: 0 3px 10px rgba(107,149,107,0.3);
+      transform: translateY(-1px);
     }
+    .add-btn:active { transform: translateY(0); }
 
-    /* Per-category colors */
-    .cat-work    .category-dot { background: var(--cat-work); }
-    .cat-school  .category-dot { background: var(--cat-school); }
-    .cat-personal .category-dot { background: var(--cat-personal); }
-    .cat-other   .category-dot { background: var(--cat-other); }
-
-    /* Task list within a category */
-    .cat-tasks {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    /* ─── Task Row ──────────────────────────────────────────────────────────── */
+    /* ─── Task Rows ──────────────────────────────────────────────────────────── */
     .task-row {
       display: flex;
       align-items: center;
@@ -320,24 +316,20 @@
       border-radius: var(--radius-sm);
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background var(--transition), border-color var(--transition),
-                  transform var(--transition);
-      position: relative;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
     }
-
     .task-row:hover {
       background: var(--accent-pastel);
       border-color: var(--accent-pale);
       transform: translateX(2px);
     }
-
     .task-row.done { opacity: 0.5; }
-
-    .task-row.done .task-row-text {
+    .task-row.done .task-text {
       text-decoration: line-through;
       color: var(--done-text);
     }
 
+    /* Circle checkmark */
     .task-check {
       width: 17px;
       height: 17px;
@@ -351,21 +343,38 @@
       font-size: 0.6rem;
       transition: background var(--transition), border-color var(--transition);
     }
-
     .task-row.done .task-check {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
     }
 
-    .task-row-text {
+    /* Task label text */
+    .task-text {
       flex: 1;
-      font-size: 0.95rem;
+      font-size: 0.97rem;
       font-style: italic;
       line-height: 1.3;
       word-break: break-word;
     }
 
+    /* Category tag on each task */
+    .cat-tag {
+      font-family: 'Cormorant SC', serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      border-radius: var(--radius-pill);
+      padding: 1px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cat-tag.work     { color: var(--tag-work);     background: var(--tag-work-bg); }
+    .cat-tag.school   { color: var(--tag-school);   background: var(--tag-school-bg); }
+    .cat-tag.personal { color: var(--tag-personal); background: var(--tag-personal-bg); }
+    .cat-tag.other    { color: var(--tag-other);    background: var(--tag-other-bg); }
+
+    /* Delete button */
     .task-del {
       opacity: 0;
       background: none;
@@ -375,96 +384,23 @@
       font-size: 1rem;
       padding: 2px 5px;
       border-radius: 4px;
-      transition: opacity var(--transition), color var(--transition), background var(--transition);
-      flex-shrink: 0;
       line-height: 1;
+      flex-shrink: 0;
+      transition: opacity var(--transition), color var(--transition), background var(--transition);
     }
-
     .task-row:hover .task-del { opacity: 1; }
-
     .task-del:hover {
       color: #c0504a;
       background: rgba(192,80,74,0.1);
     }
 
-    /* ─── Inline Add Row ────────────────────────────────────────────────────── */
-    .cat-add-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .cat-input {
-      flex: 1;
-      padding: 6px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      background: var(--bg-card);
-      color: var(--text);
-      font-family: 'Cormorant Garamond', Georgia, serif;
+    /* Empty state within a day */
+    .day-empty {
       font-size: 0.9rem;
       font-style: italic;
-      outline: none;
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .cat-input::placeholder {
       color: var(--text-muted);
-      font-style: italic;
-    }
-
-    .cat-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(107,149,107,0.15);
-    }
-
-    .cat-add-btn {
-      padding: 6px 16px;
-      border: none;
-      border-radius: var(--radius-pill);
-      background: var(--accent);
-      color: #fff;
-      font-family: 'Cormorant SC', serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
-      white-space: nowrap;
-    }
-
-    .cat-add-btn:hover {
-      background: var(--accent-light);
-      box-shadow: 0 3px 10px rgba(107,149,107,0.3);
-      transform: translateY(-1px);
-    }
-
-    .cat-add-btn:active { transform: translateY(0); }
-
-    /* ─── Divider between categories ────────────────────────────────────────── */
-    .cat-divider {
-      height: 1px;
-      background: var(--border-light);
-      margin: 4px 0;
-    }
-
-    /* ─── Today badge in header ─────────────────────────────────────────────── */
-    .today-tag {
-      font-family: 'Cormorant SC', serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      background: var(--accent-pastel);
-      border: 1px solid var(--accent-pale);
-      border-radius: var(--radius-pill);
-      padding: 1px 9px;
-    }
-
-    .day-card.is-today .today-tag {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      text-align: center;
+      padding: 8px 0 4px;
     }
   </style>
 </head>
@@ -496,135 +432,103 @@
 
 <script>
   /* ─── Constants ─────────────────────────────────────────────────────────── */
-
   const MONTHS = ['January','February','March','April','May','June',
                   'July','August','September','October','November','December'];
   const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
   const CATEGORIES = [
-    { key: 'work',     label: 'Work',     cssClass: 'cat-work'     },
-    { key: 'school',   label: 'School',   cssClass: 'cat-school'   },
-    { key: 'personal', label: 'Personal', cssClass: 'cat-personal' },
-    { key: 'other',    label: 'Other',    cssClass: 'cat-other'    },
+    { key: 'work',     label: 'Work'     },
+    { key: 'school',   label: 'School'   },
+    { key: 'personal', label: 'Personal' },
+    { key: 'other',    label: 'Other'    },
   ];
 
-  const STORAGE_KEY = 'weeklyTasks_v2';
+  const STORAGE_KEY = 'weeklyTasks_v3';
 
   /* ─── State ──────────────────────────────────────────────────────────────── */
-
-  let tasks      = {};    // { "YYYY-MM-DD": { work:[], school:[], personal:[], other:[] } }
+  /* tasks: { "YYYY-MM-DD": [ { id, text, category, done }, … ] } */
+  let tasks      = {};
   let weekOffset = 0;
-  let expanded   = new Set(); // set of dateKeys that are open
+  let expanded   = new Set();
 
   /* ─── Helpers ────────────────────────────────────────────────────────────── */
-
   function toKey(date) {
     return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
   }
-
   function sundayOfWeek(date) {
     const d = new Date(date);
     d.setDate(d.getDate() - d.getDay());
     d.setHours(0,0,0,0);
     return d;
   }
-
   function addDays(date, n) {
     const d = new Date(date);
     d.setDate(d.getDate() + n);
     return d;
   }
-
   function weekDays() {
     const start = sundayOfWeek(addDays(new Date(), weekOffset * 7));
     return Array.from({ length: 7 }, (_, i) => addDays(start, i));
   }
-
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
-
-  /* Ensure a day's task object exists with all category arrays */
-  function ensureDay(key) {
-    if (!tasks[key]) tasks[key] = {};
-    CATEGORIES.forEach(c => { if (!tasks[key][c.key]) tasks[key][c.key] = []; });
+  function esc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
   }
 
   /* ─── Persistence ────────────────────────────────────────────────────────── */
-
   function load() {
     try { tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
     catch(_) { tasks = {}; }
   }
-
   function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
 
   /* ─── Progress ───────────────────────────────────────────────────────────── */
-
   function weekProgress() {
     let total = 0, done = 0;
     weekDays().forEach(d => {
-      const day = tasks[toKey(d)] || {};
-      CATEGORIES.forEach(c => {
-        const list = day[c.key] || [];
-        total += list.length;
-        done  += list.filter(t => t.done).length;
-      });
-    });
-    return { total, done };
-  }
-
-  /* Count tasks for a single day */
-  function dayCount(key) {
-    const day = tasks[key] || {};
-    let total = 0, done = 0;
-    CATEGORIES.forEach(c => {
-      const list = day[c.key] || [];
+      const list = tasks[toKey(d)] || [];
       total += list.length;
       done  += list.filter(t => t.done).length;
     });
     return { total, done };
   }
+  function dayCount(key) {
+    const list = tasks[key] || [];
+    return { total: list.length, done: list.filter(t => t.done).length };
+  }
 
   /* ─── Actions ────────────────────────────────────────────────────────────── */
-
-  function addTask(dateKey, catKey, text) {
+  function addTask(dateKey, text, category) {
     text = text.trim();
     if (!text) return;
-    ensureDay(dateKey);
-    tasks[dateKey][catKey].push({ id: uid(), text, done: false });
+    if (!tasks[dateKey]) tasks[dateKey] = [];
+    tasks[dateKey].push({ id: uid(), text, category, done: false });
     save();
     renderAll();
   }
-
-  function toggleTask(dateKey, catKey, id) {
-    const list = (tasks[dateKey] || {})[catKey] || [];
-    const t = list.find(t => t.id === id);
+  function toggleTask(dateKey, id) {
+    const t = (tasks[dateKey] || []).find(t => t.id === id);
     if (t) { t.done = !t.done; save(); renderAll(); }
   }
-
-  function deleteTask(dateKey, catKey, id) {
-    if (!tasks[dateKey] || !tasks[dateKey][catKey]) return;
-    tasks[dateKey][catKey] = tasks[dateKey][catKey].filter(t => t.id !== id);
+  function deleteTask(dateKey, id) {
+    if (!tasks[dateKey]) return;
+    tasks[dateKey] = tasks[dateKey].filter(t => t.id !== id);
     save();
     renderAll();
   }
 
-  /* ─── Rendering ──────────────────────────────────────────────────────────── */
-
-  function esc(str) {
-    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;')
-              .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
-  }
-
+  /* ─── Render ─────────────────────────────────────────────────────────────── */
   function renderWeekLabel() {
-    const days  = weekDays();
-    const first = days[0], last = days[6];
+    const days = weekDays();
+    const f = days[0], l = days[6];
     document.getElementById('weekLabel').textContent =
-      `${MONTHS[first.getMonth()]} ${first.getDate()} – ${MONTHS[last.getMonth()]} ${last.getDate()}, ${last.getFullYear()}`;
+      `${MONTHS[f.getMonth()]} ${f.getDate()} – ${MONTHS[l.getMonth()]} ${l.getDate()}, ${l.getFullYear()}`;
   }
 
   function renderProgress() {
     const { total, done } = weekProgress();
-    const pct = total === 0 ? 0 : Math.round(done/total*100);
+    const pct = total === 0 ? 0 : Math.round(done / total * 100);
     document.getElementById('progressBar').style.width = pct + '%';
     document.getElementById('subtitle').textContent =
       total === 0 ? 'No tasks recorded this week'
@@ -632,7 +536,7 @@
   }
 
   function renderDayList() {
-    const todayKey = toKey(new Date());
+    const todayKey  = toKey(new Date());
     const container = document.getElementById('dayList');
     container.innerHTML = '';
 
@@ -640,115 +544,108 @@
       const key     = toKey(date);
       const isToday = key === todayKey;
       const isOpen  = expanded.has(key);
+      const list    = tasks[key] || [];
       const { total, done } = dayCount(key);
 
-      /* Badge text */
-      let badge = '';
-      if (isToday)       badge = 'Today';
-      else if (total > 0) badge = `${done}/${total}`;
-
-      /* ── Day card wrapper ── */
+      /* ── Card ── */
       const card = document.createElement('div');
-      card.className = 'day-card' + (isToday ? ' is-today' : '') + (isOpen ? ' expanded' : '');
-      card.dataset.key = key;
+      card.className = 'day-card' +
+        (isToday ? ' is-today' : '') +
+        (isOpen  ? ' expanded' : '');
 
-      /* ── Day header ── */
+      /* Badge: "Today" for today, "X/Y" for days with tasks, nothing otherwise */
+      let badgeHtml = '';
+      if (isToday) {
+        badgeHtml = `<span class="day-badge">Today</span>`;
+      } else if (total > 0) {
+        badgeHtml = `<span class="day-badge">${done} / ${total}</span>`;
+      }
+
+      /* ── Header ── */
       const header = document.createElement('div');
       header.className = 'day-header';
       header.innerHTML = `
-        <div class="day-label">
-          <span class="day-name">${DAYS[date.getDay()]}</span>
-          <span class="day-date">${MONTHS[date.getMonth()]} ${date.getDate()}</span>
-        </div>
-        ${badge ? `<span class="${isToday ? 'today-tag' : 'day-badge'}">${badge}</span>` : ''}
+        <span class="day-name">${DAYS[date.getDay()]}</span>
+        <span class="day-date">${MONTHS[date.getMonth()]} ${date.getDate()}</span>
+        ${badgeHtml}
         <span class="day-chevron">▾</span>`;
-
       header.addEventListener('click', () => {
-        if (expanded.has(key)) expanded.delete(key);
-        else expanded.add(key);
+        expanded.has(key) ? expanded.delete(key) : expanded.add(key);
         renderAll();
       });
 
-      /* ── Day body ── */
+      /* ── Body ── */
       const body = document.createElement('div');
       body.className = 'day-body';
 
-      CATEGORIES.forEach((cat, idx) => {
-        ensureDay(key);
-        const list = tasks[key][cat.key] || [];
+      /* Add-task row */
+      const addRow = document.createElement('div');
+      addRow.className = 'add-row';
 
-        /* Category section */
-        const section = document.createElement('div');
-        section.className = `category-section ${cat.cssClass}`;
+      const input = document.createElement('input');
+      input.type        = 'text';
+      input.className   = 'task-input';
+      input.placeholder = 'Add a task…';
+      input.maxLength   = 200;
 
-        /* Category header row */
-        const catHeader = document.createElement('div');
-        catHeader.className = 'category-header';
-        catHeader.innerHTML = `
-          <span class="category-dot"></span>
-          <span class="category-title">${cat.label}</span>
-          <span class="category-rule"></span>`;
-        section.appendChild(catHeader);
+      /* Category dropdown */
+      const select = document.createElement('select');
+      select.className = 'cat-select';
+      CATEGORIES.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value       = c.key;
+        opt.textContent = c.label;
+        select.appendChild(opt);
+      });
 
-        /* Task rows */
-        const taskList = document.createElement('div');
-        taskList.className = 'cat-tasks';
+      const btn = document.createElement('button');
+      btn.className   = 'add-btn';
+      btn.textContent = 'Add';
 
+      const submit = () => {
+        addTask(key, input.value, select.value);
+        input.value = '';
+        input.focus();
+      };
+      btn.addEventListener('click', submit);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+
+      addRow.appendChild(input);
+      addRow.appendChild(select);
+      addRow.appendChild(btn);
+      body.appendChild(addRow);
+
+      /* Task list */
+      if (list.length === 0) {
+        const empty = document.createElement('p');
+        empty.className   = 'day-empty';
+        empty.textContent = 'No tasks yet — add one above.';
+        body.appendChild(empty);
+      } else {
         list.forEach(task => {
           const row = document.createElement('div');
           row.className = 'task-row' + (task.done ? ' done' : '');
+
+          /* Category tag label */
+          const catObj  = CATEGORIES.find(c => c.key === task.category) || CATEGORIES[3];
+          const tagHtml = `<span class="cat-tag ${esc(task.category)}">${esc(catObj.label)}</span>`;
+
           row.innerHTML = `
             <span class="task-check">&#10003;</span>
-            <span class="task-row-text">${esc(task.text)}</span>
+            <span class="task-text">${esc(task.text)}</span>
+            ${tagHtml}
             <button class="task-del" title="Remove">&#215;</button>`;
 
           row.addEventListener('click', e => {
-            if (!e.target.closest('.task-del')) toggleTask(key, cat.key, task.id);
+            if (!e.target.closest('.task-del')) toggleTask(key, task.id);
           });
           row.querySelector('.task-del').addEventListener('click', e => {
             e.stopPropagation();
-            deleteTask(key, cat.key, task.id);
+            deleteTask(key, task.id);
           });
-          taskList.appendChild(row);
+          body.appendChild(row);
         });
-
-        section.appendChild(taskList);
-
-        /* Inline add row */
-        const addRow = document.createElement('div');
-        addRow.className = 'cat-add-row';
-
-        const input = document.createElement('input');
-        input.type        = 'text';
-        input.className   = 'cat-input';
-        input.placeholder = `Add to ${cat.label.toLowerCase()}…`;
-        input.maxLength   = 200;
-
-        const btn = document.createElement('button');
-        btn.className   = 'cat-add-btn';
-        btn.textContent = 'Add';
-
-        const submit = () => {
-          addTask(key, cat.key, input.value);
-          input.value = '';
-        };
-
-        btn.addEventListener('click', submit);
-        input.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
-
-        addRow.appendChild(input);
-        addRow.appendChild(btn);
-        section.appendChild(addRow);
-
-        body.appendChild(section);
-
-        /* Divider between categories (not after last) */
-        if (idx < CATEGORIES.length - 1) {
-          const div = document.createElement('div');
-          div.className = 'cat-divider';
-          body.appendChild(div);
-        }
-      });
+      }
 
       card.appendChild(header);
       card.appendChild(body);
@@ -763,20 +660,10 @@
   }
 
   /* ─── Init ───────────────────────────────────────────────────────────────── */
+  expanded.add(toKey(new Date())); /* open today by default */
 
-  /* Auto-expand today on load */
-  const todayKey = toKey(new Date());
-  expanded.add(todayKey);
-
-  document.getElementById('prevWeek').addEventListener('click', () => {
-    weekOffset -= 1;
-    renderAll();
-  });
-
-  document.getElementById('nextWeek').addEventListener('click', () => {
-    weekOffset += 1;
-    renderAll();
-  });
+  document.getElementById('prevWeek').addEventListener('click', () => { weekOffset--; renderAll(); });
+  document.getElementById('nextWeek').addEventListener('click', () => { weekOffset++; renderAll(); });
 
   load();
   renderAll();
