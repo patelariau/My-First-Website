@@ -6,116 +6,130 @@
   <title>Weekly Task Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
-    /* ─── CSS Variables ─────────────────────────────────────────────────────── */
+    /* ─── Variables ─────────────────────────────────────────────────────────── */
     :root {
-      --accent:         #6B956B;
-      --accent-light:   #8FB48F;
-      --accent-pale:    #C8DEC8;
-      --accent-pastel:  #E4F0E4;
+      --pink:          #F9A8C9;
+      --pink-dark:     #f07dac;
+      --pink-pale:     #fde8f2;
+      --pink-ultra:    #fff0f7;
+      --blue:          #A8D8F0;
+      --blue-dark:     #6ab8e8;
+      --blue-pale:     #e0f3fc;
+      --green:         #B8F0A8;
+      --green-dark:    #7ada63;
+      --green-pale:    #e6fce0;
 
-      --bg:             #fafcfa;
-      --bg-card:        #f3f8f3;
-      --bg-day:         #ffffff;
-      --bg-day-header:  #EDF5ED;
-      --border:         #D4E4D4;
-      --border-light:   #E6F0E6;
-      --text:           #2a3a2a;
-      --text-muted:     #6a7e6a;
-      --text-label:     #4a604a;
-      --done-text:      #9aac9a;
-      --bar-bg:         #DAECda;
-      --shadow-day:     0 1px 6px rgba(80,120,80,0.08);
-      --radius:         14px;
-      --radius-sm:      8px;
-      --radius-pill:    99px;
-      --transition:     0.2s ease;
+      --bg:            #FFF9FC;
+      --bg-card:       #ffffff;
+      --border:        #f0d8e8;
+      --text:          #3a2a40;
+      --text-muted:    #9a7aaa;
+      --text-sub:      #b89ac8;
+      --done-text:     #c8aad8;
 
-      /* Category tag colors */
-      --tag-work:       #6B9A6B;
-      --tag-work-bg:    #E2F0E2;
-      --tag-school:     #5A84AA;
-      --tag-school-bg:  #E2EEF5;
-      --tag-personal:   #9A6BA0;
-      --tag-personal-bg:#F0E4F2;
-      --tag-other:      #8A7A5A;
-      --tag-other-bg:   #F2EEE2;
+      --shadow-card:   0 4px 18px rgba(249,168,201,0.18);
+      --shadow-btn:    0 4px 14px rgba(249,168,201,0.40);
+      --shadow-day:    0 3px 16px rgba(168,216,240,0.18);
+
+      --radius-card:   16px;
+      --radius-pill:   99px;
+      --radius-sm:     10px;
+      --transition:    0.2s ease;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg:             #131a13;
-        --bg-card:        #1a231a;
-        --bg-day:         #1e281e;
-        --bg-day-header:  #222e22;
-        --border:         #2e402e;
-        --border-light:   #263026;
-        --text:           #e0eee0;
-        --text-muted:     #7a987a;
-        --text-label:     #9ab49a;
-        --done-text:      #4a644a;
-        --bar-bg:         #243024;
-        --shadow-day:     0 1px 6px rgba(0,0,0,0.3);
-        --tag-work-bg:    #1e2e1e;
-        --tag-school-bg:  #1a2230;
-        --tag-personal-bg:#281a2c;
-        --tag-other-bg:   #2a2618;
+        --pink:          #d67aaa;
+        --pink-dark:     #c05a90;
+        --pink-pale:     #2e1a28;
+        --pink-ultra:    #251520;
+        --blue:          #6aaad8;
+        --blue-dark:     #4a8ec0;
+        --blue-pale:     #18253a;
+        --green:         #6ad058;
+        --green-dark:    #4ab040;
+        --green-pale:    #172818;
+
+        --bg:            #1a1020;
+        --bg-card:       #241830;
+        --border:        #3a2048;
+        --text:          #f0e0f8;
+        --text-muted:    #907898;
+        --text-sub:      #705878;
+        --done-text:     #4a3858;
+
+        --shadow-card:   0 4px 18px rgba(0,0,0,0.4);
+        --shadow-btn:    0 4px 14px rgba(180,90,140,0.35);
+        --shadow-day:    0 3px 16px rgba(0,0,0,0.35);
       }
     }
 
-    /* ─── Reset & Base ──────────────────────────────────────────────────────── */
+    /* ─── Reset ─────────────────────────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Nunito', sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 16px 80px;
+      padding: 36px 16px 80px;
     }
 
-    /* ─── App Container ─────────────────────────────────────────────────────── */
+    /* ─── App ───────────────────────────────────────────────────────────────── */
     .app {
       width: 100%;
       max-width: 660px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
     /* ─── Header ────────────────────────────────────────────────────────────── */
-    .header { display: flex; flex-direction: column; gap: 4px; }
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
 
     .header h1 {
-      font-family: 'Cormorant SC', Georgia, serif;
-      font-size: 2rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .header h1 .heading-emoji {
+      display: inline-block;
+      margin-right: 6px;
     }
 
     .subtitle {
-      font-size: 1rem;
-      font-style: italic;
+      font-size: 0.95rem;
+      font-weight: 600;
       color: var(--text-muted);
-      letter-spacing: 0.02em;
     }
 
     /* ─── Progress Bar ──────────────────────────────────────────────────────── */
     .progress-wrap {
-      background: var(--bar-bg);
+      background: var(--pink-pale);
       border-radius: var(--radius-pill);
-      height: 5px;
+      height: 10px;
       overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(249,168,201,0.2);
     }
+
     .progress-bar {
       height: 100%;
-      background: var(--accent);
+      background: linear-gradient(90deg, var(--pink) 0%, var(--blue) 100%);
       border-radius: var(--radius-pill);
-      transition: width 0.5s ease;
+      transition: width 0.55s cubic-bezier(.4,0,.2,1);
     }
 
     /* ─── Week Navigation ───────────────────────────────────────────────────── */
@@ -124,34 +138,41 @@
       align-items: center;
       gap: 10px;
     }
+
     .week-label {
       flex: 1;
       text-align: center;
-      font-family: 'Cormorant SC', serif;
-      font-size: 0.95rem;
-      font-weight: 500;
+      font-size: 0.9rem;
+      font-weight: 700;
       color: var(--text-muted);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.02em;
     }
+
     .nav-btn {
-      background: var(--bg-day-header);
-      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border: 2px solid var(--border);
       border-radius: var(--radius-pill);
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: var(--text-label);
-      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      font-weight: 700;
       flex-shrink: 0;
-      transition: background var(--transition), border-color var(--transition), color var(--transition);
+      box-shadow: var(--shadow-card);
+      transition: background var(--transition), border-color var(--transition),
+                  color var(--transition), transform var(--transition), box-shadow var(--transition);
     }
+
     .nav-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--pink);
+      border-color: var(--pink);
       color: #fff;
+      transform: scale(1.08);
+      box-shadow: var(--shadow-btn);
     }
 
     /* ─── Day Accordion ─────────────────────────────────────────────────────── */
@@ -162,258 +183,313 @@
     }
 
     .day-card {
-      background: var(--bg-day);
-      border: 1.5px solid var(--border-light);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-day);
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
       overflow: hidden;
-      transition: border-color var(--transition);
-    }
-    .day-card.is-today {
-      border-color: var(--accent-pale);
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
     }
 
-    /* Clickable header row */
+    .day-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(249,168,201,0.22);
+    }
+
+    /* Today gets a pink border glow */
+    .day-card.is-today {
+      border-color: var(--pink);
+      box-shadow: 0 4px 20px rgba(249,168,201,0.32);
+    }
+
+    /* Day header */
     .day-header {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 13px 18px;
-      background: var(--bg-day-header);
       cursor: pointer;
       user-select: none;
       transition: background var(--transition);
     }
-    .day-card.is-today .day-header { background: var(--accent-pastel); }
-    .day-header:hover { background: var(--accent-pale); }
+
+    .day-card.is-today .day-header {
+      background: var(--pink-ultra);
+    }
+
+    .day-header:hover {
+      background: var(--pink-pale);
+    }
+
+    /* Day emoji */
+    .day-emoji {
+      font-size: 1.3rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
 
     .day-name {
-      font-family: 'Cormorant SC', serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 400;
       color: var(--text);
-    }
-    .day-date {
-      font-size: 0.9rem;
-      font-style: italic;
-      color: var(--text-muted);
-      flex: 1;
-      margin-left: 8px;
+      letter-spacing: 0.01em;
     }
 
-    /* Small info badge (task count or "Today") */
-    .day-badge {
-      font-size: 0.78rem;
-      font-style: italic;
+    .day-date {
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--text-muted);
-      background: var(--accent-pastel);
-      border: 1px solid var(--accent-pale);
+      flex: 1;
+      margin-left: 6px;
+    }
+
+    /* Badge pill */
+    .day-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--pink-pale);
+      border: 1.5px solid var(--pink);
       border-radius: var(--radius-pill);
-      padding: 1px 10px;
+      padding: 2px 11px;
       white-space: nowrap;
     }
+
     .day-card.is-today .day-badge {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--pink);
+      border-color: var(--pink-dark);
       color: #fff;
-      font-style: normal;
-      font-family: 'Cormorant SC', serif;
-      font-weight: 500;
-      letter-spacing: 0.04em;
     }
 
     .day-chevron {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      font-size: 0.85rem;
+      color: var(--text-sub);
       transition: transform var(--transition);
       line-height: 1;
+      flex-shrink: 0;
     }
+
     .day-card.expanded .day-chevron { transform: rotate(180deg); }
 
-    /* Collapsible body */
+    /* Body */
     .day-body {
       display: none;
       flex-direction: column;
-      padding: 14px 18px 16px;
-      gap: 6px;
+      padding: 14px 16px 16px;
+      gap: 7px;
     }
+
     .day-card.expanded .day-body { display: flex; }
 
-    /* ─── Add Task Row ───────────────────────────────────────────────────────── */
+    /* ─── Add Row ────────────────────────────────────────────────────────────── */
     .add-row {
       display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 7px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
     .task-input {
       flex: 1;
-      min-width: 140px;
-      padding: 7px 14px;
-      border: 1px solid var(--border);
+      min-width: 130px;
+      padding: 9px 16px;
+      border: 2px solid var(--border);
       border-radius: var(--radius-pill);
-      background: var(--bg-card);
+      background: var(--bg);
       color: var(--text);
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 0.95rem;
-      font-style: italic;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
       outline: none;
       transition: border-color var(--transition), box-shadow var(--transition);
     }
-    .task-input::placeholder { color: var(--text-muted); font-style: italic; }
+
+    .task-input::placeholder {
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
     .task-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(107,149,107,0.15);
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(249,168,201,0.22);
     }
 
     .cat-select {
-      padding: 7px 12px;
-      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border: 2px solid var(--border);
       border-radius: var(--radius-pill);
-      background: var(--bg-card);
-      color: var(--text-label);
-      font-family: 'Cormorant SC', Georgia, serif;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
       outline: none;
       cursor: pointer;
       transition: border-color var(--transition);
-      /* Remove default arrow on some browsers for a cleaner look */
-      appearance: auto;
     }
-    .cat-select:focus { border-color: var(--accent); }
+
+    .cat-select:focus { border-color: var(--blue); }
 
     .add-btn {
-      padding: 7px 18px;
+      padding: 9px 20px;
       border: none;
       border-radius: var(--radius-pill);
-      background: var(--accent);
+      background: var(--pink);
       color: #fff;
-      font-family: 'Cormorant SC', serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+      box-shadow: var(--shadow-btn);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
     }
+
     .add-btn:hover {
-      background: var(--accent-light);
-      box-shadow: 0 3px 10px rgba(107,149,107,0.3);
-      transform: translateY(-1px);
+      background: var(--pink-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(249,168,201,0.5);
     }
+
     .add-btn:active { transform: translateY(0); }
 
     /* ─── Task Rows ──────────────────────────────────────────────────────────── */
+
+    /* Rotating left-border colors: pink → blue → green per task index */
     .task-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 10px;
+      padding: 9px 12px 9px 14px;
       border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      border-left-width: 4px;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+      background: var(--bg);
+      transition: background var(--transition), border-color var(--transition),
+                  transform var(--transition), box-shadow var(--transition);
+      position: relative;
     }
+
+    /* Every 3rd cycle: pink / blue / green left border */
+    .task-row:nth-child(3n+1) { border-left-color: var(--pink); }
+    .task-row:nth-child(3n+2) { border-left-color: var(--blue); }
+    .task-row:nth-child(3n)   { border-left-color: var(--green); }
+
     .task-row:hover {
-      background: var(--accent-pastel);
-      border-color: var(--accent-pale);
-      transform: translateX(2px);
+      background: var(--pink-pale);
+      border-color: var(--pink);
+      border-left-width: 4px;
+      transform: translateX(3px);
+      box-shadow: 0 2px 10px rgba(249,168,201,0.18);
     }
-    .task-row.done { opacity: 0.5; }
+
+    .task-row.done {
+      opacity: 0.55;
+    }
+
     .task-row.done .task-text {
       text-decoration: line-through;
       color: var(--done-text);
     }
 
-    /* Circle checkmark */
+    /* Check circle */
     .task-check {
-      width: 17px;
-      height: 17px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       color: transparent;
-      font-size: 0.6rem;
+      font-size: 0.65rem;
+      font-weight: 900;
       transition: background var(--transition), border-color var(--transition);
     }
+
     .task-row.done .task-check {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--pink);
+      border-color: var(--pink-dark);
       color: #fff;
     }
 
-    /* Task label text */
     .task-text {
       flex: 1;
-      font-size: 0.97rem;
-      font-style: italic;
-      line-height: 1.3;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.35;
       word-break: break-word;
     }
 
-    /* Category tag on each task */
+    /* Category pill tag */
     .cat-tag {
-      font-family: 'Cormorant SC', serif;
       font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
+      font-weight: 800;
       border-radius: var(--radius-pill);
-      padding: 1px 8px;
+      padding: 2px 9px;
       white-space: nowrap;
       flex-shrink: 0;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
     }
-    .cat-tag.work     { color: var(--tag-work);     background: var(--tag-work-bg); }
-    .cat-tag.school   { color: var(--tag-school);   background: var(--tag-school-bg); }
-    .cat-tag.personal { color: var(--tag-personal); background: var(--tag-personal-bg); }
-    .cat-tag.other    { color: var(--tag-other);    background: var(--tag-other-bg); }
+
+    .cat-tag.work     { color: #c0507a; background: #fde8f2; }
+    .cat-tag.school   { color: #3a7aaa; background: #dff0fc; }
+    .cat-tag.personal { color: #8050c0; background: #eeddf8; }
+    .cat-tag.other    { color: #60905a; background: #e0f8da; }
+
+    @media (prefers-color-scheme: dark) {
+      .cat-tag.work     { color: #f8a0c8; background: #3a1828; }
+      .cat-tag.school   { color: #80c8f0; background: #101e30; }
+      .cat-tag.personal { color: #c898f0; background: #281038; }
+      .cat-tag.other    { color: #90d888; background: #102010; }
+    }
 
     /* Delete button */
     .task-del {
       opacity: 0;
       background: none;
       border: none;
-      color: var(--text-muted);
+      color: var(--text-sub);
       cursor: pointer;
-      font-size: 1rem;
-      padding: 2px 5px;
-      border-radius: 4px;
+      font-size: 1.05rem;
+      padding: 2px 6px;
+      border-radius: 6px;
       line-height: 1;
       flex-shrink: 0;
       transition: opacity var(--transition), color var(--transition), background var(--transition);
     }
+
     .task-row:hover .task-del { opacity: 1; }
+
     .task-del:hover {
-      color: #c0504a;
-      background: rgba(192,80,74,0.1);
+      color: #e05060;
+      background: rgba(224,80,96,0.12);
     }
 
-    /* Empty state within a day */
+    /* Empty state */
     .day-empty {
       font-size: 0.9rem;
-      font-style: italic;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--text-sub);
       text-align: center;
-      padding: 8px 0 4px;
+      padding: 10px 0 4px;
     }
   </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- Header -->
+  <!-- Header (emoji injected by JS into h1) -->
   <div class="header">
-    <h1>Weekly Tasks</h1>
+    <h1 id="mainHeading">🗓️ Weekly Tasks</h1>
     <p class="subtitle" id="subtitle">Loading…</p>
   </div>
 
-  <!-- Progress Bar -->
+  <!-- Progress Bar (full width, pink→blue gradient) -->
   <div class="progress-wrap">
     <div class="progress-bar" id="progressBar" style="width:0%"></div>
   </div>
@@ -435,6 +511,9 @@
   const MONTHS = ['January','February','March','April','May','June',
                   'July','August','September','October','November','December'];
   const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  /* Fun emoji per day of week (0 = Sunday … 6 = Saturday) */
+  const DAY_EMOJI = ['🌸','☀️','⚡','🌈','🌟','🎉','🌙'];
 
   const CATEGORIES = [
     { key: 'work',     label: 'Work'     },
@@ -519,6 +598,13 @@
   }
 
   /* ─── Render ─────────────────────────────────────────────────────────────── */
+  function renderHeading() {
+    /* Show the emoji for today's day of the week */
+    const todayEmoji = DAY_EMOJI[new Date().getDay()];
+    document.getElementById('mainHeading').innerHTML =
+      `<span class="heading-emoji">${todayEmoji}</span> Weekly Tasks`;
+  }
+
   function renderWeekLabel() {
     const days = weekDays();
     const f = days[0], l = days[6];
@@ -531,8 +617,8 @@
     const pct = total === 0 ? 0 : Math.round(done / total * 100);
     document.getElementById('progressBar').style.width = pct + '%';
     document.getElementById('subtitle').textContent =
-      total === 0 ? 'No tasks recorded this week'
-                  : `${done} of ${total} task${total !== 1 ? 's' : ''} completed`;
+      total === 0 ? 'No tasks recorded this week ✨'
+                  : `${done} of ${total} task${total !== 1 ? 's' : ''} completed 🎯`;
   }
 
   function renderDayList() {
@@ -546,6 +632,7 @@
       const isOpen  = expanded.has(key);
       const list    = tasks[key] || [];
       const { total, done } = dayCount(key);
+      const emoji   = DAY_EMOJI[date.getDay()];
 
       /* ── Card ── */
       const card = document.createElement('div');
@@ -553,10 +640,10 @@
         (isToday ? ' is-today' : '') +
         (isOpen  ? ' expanded' : '');
 
-      /* Badge: "Today" for today, "X/Y" for days with tasks, nothing otherwise */
+      /* Badge */
       let badgeHtml = '';
       if (isToday) {
-        badgeHtml = `<span class="day-badge">Today</span>`;
+        badgeHtml = `<span class="day-badge">Today 🌟</span>`;
       } else if (total > 0) {
         badgeHtml = `<span class="day-badge">${done} / ${total}</span>`;
       }
@@ -565,6 +652,7 @@
       const header = document.createElement('div');
       header.className = 'day-header';
       header.innerHTML = `
+        <span class="day-emoji">${emoji}</span>
         <span class="day-name">${DAYS[date.getDay()]}</span>
         <span class="day-date">${MONTHS[date.getMonth()]} ${date.getDate()}</span>
         ${badgeHtml}
@@ -600,7 +688,7 @@
 
       const btn = document.createElement('button');
       btn.className   = 'add-btn';
-      btn.textContent = 'Add';
+      btn.textContent = '+ Add';
 
       const submit = () => {
         addTask(key, input.value, select.value);
@@ -619,14 +707,13 @@
       if (list.length === 0) {
         const empty = document.createElement('p');
         empty.className   = 'day-empty';
-        empty.textContent = 'No tasks yet — add one above.';
+        empty.textContent = 'Nothing here yet — add a task above! 🌱';
         body.appendChild(empty);
       } else {
         list.forEach(task => {
           const row = document.createElement('div');
           row.className = 'task-row' + (task.done ? ' done' : '');
 
-          /* Category tag label */
           const catObj  = CATEGORIES.find(c => c.key === task.category) || CATEGORIES[3];
           const tagHtml = `<span class="cat-tag ${esc(task.category)}">${esc(catObj.label)}</span>`;
 
@@ -654,6 +741,7 @@
   }
 
   function renderAll() {
+    renderHeading();
     renderWeekLabel();
     renderProgress();
     renderDayList();
