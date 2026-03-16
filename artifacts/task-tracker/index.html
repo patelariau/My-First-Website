@@ -512,9 +512,6 @@
                   'July','August','September','October','November','December'];
   const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
-  /* Simple, calm emoji per day of week (0 = Sunday … 6 = Saturday) */
-  const DAY_EMOJI = ['🌿','☀️','🌱','🍃','🌤️','🌊','🌙'];
-
   const CATEGORIES = [
     { key: 'work',     label: 'Work'     },
     { key: 'school',   label: 'School'   },
@@ -599,10 +596,7 @@
 
   /* ─── Render ─────────────────────────────────────────────────────────────── */
   function renderHeading() {
-    /* Show the emoji for today's day of the week */
-    const todayEmoji = DAY_EMOJI[new Date().getDay()];
-    document.getElementById('mainHeading').innerHTML =
-      `<span class="heading-emoji">${todayEmoji}</span> Weekly Tasks`;
+    document.getElementById('mainHeading').textContent = 'Weekly Tasks';
   }
 
   function renderWeekLabel() {
@@ -632,8 +626,6 @@
       const isOpen  = expanded.has(key);
       const list    = tasks[key] || [];
       const { total, done } = dayCount(key);
-      const emoji   = DAY_EMOJI[date.getDay()];
-
       /* ── Card ── */
       const card = document.createElement('div');
       card.className = 'day-card' +
@@ -652,7 +644,6 @@
       const header = document.createElement('div');
       header.className = 'day-header';
       header.innerHTML = `
-        <span class="day-emoji">${emoji}</span>
         <span class="day-name">${DAYS[date.getDay()]}</span>
         <span class="day-date">${MONTHS[date.getMonth()]} ${date.getDate()}</span>
         ${badgeHtml}
