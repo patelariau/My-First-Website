@@ -10,28 +10,28 @@
   <style>
     /* ─── Variables ─────────────────────────────────────────────────────────── */
     :root {
-      --pink:          #F9A8C9;
-      --pink-dark:     #f07dac;
-      --pink-pale:     #fde8f2;
-      --pink-ultra:    #fff0f7;
-      --blue:          #A8D8F0;
-      --blue-dark:     #6ab8e8;
-      --blue-pale:     #e0f3fc;
-      --green:         #B8F0A8;
-      --green-dark:    #7ada63;
-      --green-pale:    #e6fce0;
+      --pink:          #7DCBA8;
+      --pink-dark:     #55b08a;
+      --pink-pale:     #dff5ec;
+      --pink-ultra:    #f0faf5;
+      --blue:          #85C4E8;
+      --blue-dark:     #4fa8d8;
+      --blue-pale:     #ddf0fb;
+      --green:         #A8DEC8;
+      --green-dark:    #6ec4a4;
+      --green-pale:    #e4f8f0;
 
-      --bg:            #FFF9FC;
+      --bg:            #F5FBF8;
       --bg-card:       #ffffff;
-      --border:        #f0d8e8;
-      --text:          #3a2a40;
-      --text-muted:    #9a7aaa;
-      --text-sub:      #b89ac8;
-      --done-text:     #c8aad8;
+      --border:        #cce8da;
+      --text:          #1e3428;
+      --text-muted:    #5a8a70;
+      --text-sub:      #8abaa0;
+      --done-text:     #9ac8b0;
 
-      --shadow-card:   0 4px 18px rgba(249,168,201,0.18);
-      --shadow-btn:    0 4px 14px rgba(249,168,201,0.40);
-      --shadow-day:    0 3px 16px rgba(168,216,240,0.18);
+      --shadow-card:   0 4px 18px rgba(100,190,150,0.14);
+      --shadow-btn:    0 4px 14px rgba(100,190,150,0.35);
+      --shadow-day:    0 3px 16px rgba(100,180,220,0.14);
 
       --radius-card:   16px;
       --radius-pill:   99px;
@@ -41,27 +41,27 @@
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --pink:          #d67aaa;
-        --pink-dark:     #c05a90;
-        --pink-pale:     #2e1a28;
-        --pink-ultra:    #251520;
-        --blue:          #6aaad8;
-        --blue-dark:     #4a8ec0;
-        --blue-pale:     #18253a;
-        --green:         #6ad058;
-        --green-dark:    #4ab040;
-        --green-pale:    #172818;
+        --pink:          #4a9e7a;
+        --pink-dark:     #38806a;
+        --pink-pale:     #10281e;
+        --pink-ultra:    #0c2018;
+        --blue:          #4a8cb8;
+        --blue-dark:     #3070a0;
+        --blue-pale:     #0e2030;
+        --green:         #5aaa8a;
+        --green-dark:    #429070;
+        --green-pale:    #102820;
 
-        --bg:            #1a1020;
-        --bg-card:       #241830;
-        --border:        #3a2048;
-        --text:          #f0e0f8;
-        --text-muted:    #907898;
-        --text-sub:      #705878;
-        --done-text:     #4a3858;
+        --bg:            #0e1e16;
+        --bg-card:       #16281e;
+        --border:        #264838;
+        --text:          #d0ede0;
+        --text-muted:    #68987a;
+        --text-sub:      #487858;
+        --done-text:     #304838;
 
         --shadow-card:   0 4px 18px rgba(0,0,0,0.4);
-        --shadow-btn:    0 4px 14px rgba(180,90,140,0.35);
+        --shadow-btn:    0 4px 14px rgba(40,140,90,0.35);
         --shadow-day:    0 3px 16px rgba(0,0,0,0.35);
       }
     }
@@ -436,16 +436,16 @@
       text-transform: uppercase;
     }
 
-    .cat-tag.work     { color: #c0507a; background: #fde8f2; }
-    .cat-tag.school   { color: #3a7aaa; background: #dff0fc; }
-    .cat-tag.personal { color: #8050c0; background: #eeddf8; }
-    .cat-tag.other    { color: #60905a; background: #e0f8da; }
+    .cat-tag.work     { color: #2a7a58; background: #d4f0e4; }
+    .cat-tag.school   { color: #2060a0; background: #d4eaf8; }
+    .cat-tag.personal { color: #488870; background: #c8ece0; }
+    .cat-tag.other    { color: #3878a0; background: #cce4f4; }
 
     @media (prefers-color-scheme: dark) {
-      .cat-tag.work     { color: #f8a0c8; background: #3a1828; }
-      .cat-tag.school   { color: #80c8f0; background: #101e30; }
-      .cat-tag.personal { color: #c898f0; background: #281038; }
-      .cat-tag.other    { color: #90d888; background: #102010; }
+      .cat-tag.work     { color: #70d8a8; background: #0e2a1a; }
+      .cat-tag.school   { color: #70b8e8; background: #0e1e30; }
+      .cat-tag.personal { color: #80c8b0; background: #102820; }
+      .cat-tag.other    { color: #70b0d8; background: #0e2030; }
     }
 
     /* Delete button */
@@ -512,8 +512,8 @@
                   'July','August','September','October','November','December'];
   const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
-  /* Fun emoji per day of week (0 = Sunday … 6 = Saturday) */
-  const DAY_EMOJI = ['🌸','☀️','⚡','🌈','🌟','🎉','🌙'];
+  /* Simple, calm emoji per day of week (0 = Sunday … 6 = Saturday) */
+  const DAY_EMOJI = ['🌿','☀️','🌱','🍃','🌤️','🌊','🌙'];
 
   const CATEGORIES = [
     { key: 'work',     label: 'Work'     },
@@ -617,8 +617,8 @@
     const pct = total === 0 ? 0 : Math.round(done / total * 100);
     document.getElementById('progressBar').style.width = pct + '%';
     document.getElementById('subtitle').textContent =
-      total === 0 ? 'No tasks recorded this week ✨'
-                  : `${done} of ${total} task${total !== 1 ? 's' : ''} completed 🎯`;
+      total === 0 ? 'No tasks recorded this week'
+                  : `${done} of ${total} task${total !== 1 ? 's' : ''} completed`;
   }
 
   function renderDayList() {
@@ -643,7 +643,7 @@
       /* Badge */
       let badgeHtml = '';
       if (isToday) {
-        badgeHtml = `<span class="day-badge">Today 🌟</span>`;
+        badgeHtml = `<span class="day-badge">Today</span>`;
       } else if (total > 0) {
         badgeHtml = `<span class="day-badge">${done} / ${total}</span>`;
       }
@@ -707,7 +707,7 @@
       if (list.length === 0) {
         const empty = document.createElement('p');
         empty.className   = 'day-empty';
-        empty.textContent = 'Nothing here yet — add a task above! 🌱';
+        empty.textContent = 'Nothing here yet — add a task above.';
         body.appendChild(empty);
       } else {
         list.forEach(task => {
