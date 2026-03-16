@@ -105,11 +105,6 @@
       line-height: 1.1;
     }
 
-    .header h1 .heading-emoji {
-      display: inline-block;
-      margin-right: 6px;
-    }
-
     .subtitle {
       font-size: 0.95rem;
       font-weight: 600;
@@ -219,13 +214,6 @@
 
     .day-header:hover {
       background: var(--pink-pale);
-    }
-
-    /* Day emoji */
-    .day-emoji {
-      font-size: 1.3rem;
-      line-height: 1;
-      flex-shrink: 0;
     }
 
     .day-name {
@@ -483,9 +471,9 @@
 <body>
 <div class="app">
 
-  <!-- Header (emoji injected by JS into h1) -->
+  <!-- Header -->
   <div class="header">
-    <h1 id="mainHeading">🗓️ Weekly Tasks</h1>
+    <h1 id="mainHeading">Weekly Tasks</h1>
     <p class="subtitle" id="subtitle">Loading…</p>
   </div>
 
