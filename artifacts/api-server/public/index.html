@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weekly Task Tracker</title>
+    <style>
+      /* ─── CSS Variables ────────────────────────────────────────────────────── */
+      :root {
+        --accent: #7f77dd;
+        --accent-light: #a9a3e8;
+        --bg: #ffffff;
+        --bg-card: #f8f8fc;
+        --bg-tab: #f0f0f8;
+        --border: #e4e4f0;
+        --text: #1a1a2e;
+        --text-muted: #7a7a9a;
+        --done-text: #a0a0bc;
+        --bar-bg: #eeeef8;
+        --shadow: 0 2px 12px rgba(127, 119, 221, 0.08);
+        --radius: 12px;
+        --radius-pill: 99px;
+        --transition: 0.2s ease;
+      }
+
+      /* Dark mode overrides via media query */
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #13131f;
+          --bg-card: #1c1c2e;
+          --bg-tab: #22223a;
+          --border: #2e2e48;
+          --text: #e8e8f4;
+          --text-muted: #8888aa;
+          --done-text: #4a4a6a;
+          --bar-bg: #2a2a44;
+          --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+        }
+      }
+
+      /* ─── Reset & Base ─────────────────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 16px 80px;
+      }
+
+      /* ─── App Container ─────────────────────────────────────────────────────── */
+      .app {
+        width: 100%;
+        max-width: 640px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* ─── Header ────────────────────────────────────────────────────────────── */
+      .header {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .header h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+
+      .header .subtitle {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      /* ─── Progress Bar ──────────────────────────────────────────────────────── */
+      .progress-wrap {
+        background: var(--bar-bg);
+        border-radius: var(--radius-pill);
+        height: 6px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        background: var(--accent);
+        border-radius: var(--radius-pill);
+        transition: width 0.4s ease;
+        /* width is set by JS */
+      }
+
+      /* ─── Week Navigation ───────────────────────────────────────────────────── */
+      .week-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .week-nav .week-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-align: center;
+        flex: 1;
+      }
+
+      .nav-btn {
+        background: var(--bg-tab);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-pill);
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--text);
+        font-size: 1rem;
+        transition:
+          background var(--transition),
+          border-color var(--transition);
+        flex-shrink: 0;
+      }
+
+      .nav-btn:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      /* ─── Day Tabs ──────────────────────────────────────────────────────────── */
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+      }
+
+      .tab {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 8px 4px;
+        border-radius: var(--radius);
+        border: 1.5px solid var(--border);
+        background: var(--bg-tab);
+        cursor: pointer;
+        transition:
+          background var(--transition),
+          border-color var(--transition),
+          color var(--transition),
+          transform var(--transition);
+        user-select: none;
+      }
+
+      .tab:hover {
+        border-color: var(--accent-light);
+        background: var(--bg-card);
+        transform: translateY(-1px);
+      }
+
+      /* Active (selected) tab */
+      .tab.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      /* Today's date — rings the tab when not active */
+      .tab.today:not(.active) {
+        border-color: var(--accent);
+      }
+
+      .tab .day-name {
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        opacity: 0.7;
+      }
+
+      .tab.active .day-name {
+        opacity: 0.9;
+      }
+
+      .tab .day-num {
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      /* small dot showing how many tasks are on that day */
+      .tab .dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent-light);
+        opacity: 0;
+        transition: opacity var(--transition);
+      }
+
+      .tab.active .dot {
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .tab.has-tasks .dot {
+        opacity: 1;
+      }
+
+      /* ─── Task Input ────────────────────────────────────────────────────────── */
+      .input-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .task-input {
+        flex: 1;
+        padding: 10px 18px;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-pill);
+        background: var(--bg-card);
+        color: var(--text);
+        font-size: 0.9rem;
+        outline: none;
+        transition:
+          border-color var(--transition),
+          box-shadow var(--transition);
+      }
+
+      .task-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .task-input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(127, 119, 221, 0.15);
+      }
+
+      .add-btn {
+        padding: 10px 22px;
+        border: none;
+        border-radius: var(--radius-pill);
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background var(--transition),
+          transform var(--transition),
+          box-shadow var(--transition);
+        white-space: nowrap;
+      }
+
+      .add-btn:hover {
+        background: var(--accent-light);
+        box-shadow: 0 4px 14px rgba(127, 119, 221, 0.35);
+        transform: translateY(-1px);
+      }
+
+      .add-btn:active {
+        transform: translateY(0);
+      }
+
+      /* ─── Task List ─────────────────────────────────────────────────────────── */
+      .task-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .empty-state {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        padding: 32px 0;
+      }
+
+      /* ─── Task Card ─────────────────────────────────────────────────────────── */
+      .task-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        background: var(--bg-card);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        cursor: pointer;
+        position: relative;
+        transition:
+          border-color var(--transition),
+          background var(--transition),
+          opacity var(--transition),
+          transform var(--transition);
+      }
+
+      .task-card:hover {
+        border-color: var(--accent-light);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow);
+      }
+
+      /* Completed task styling */
+      .task-card.done {
+        opacity: 0.55;
+      }
+
+      .task-card.done .task-text {
+        text-decoration: line-through;
+        color: var(--done-text);
+      }
+
+      /* Checkmark circle */
+      .check {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition:
+          background var(--transition),
+          border-color var(--transition);
+        color: transparent;
+        font-size: 0.65rem;
+      }
+
+      .task-card.done .check {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      .task-text {
+        flex: 1;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        word-break: break-word;
+        transition: color var(--transition);
+      }
+
+      /* Delete button — hidden until hover */
+      .delete-btn {
+        opacity: 0;
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 1.1rem;
+        line-height: 1;
+        padding: 2px 4px;
+        border-radius: 4px;
+        transition:
+          opacity var(--transition),
+          color var(--transition),
+          background var(--transition);
+        flex-shrink: 0;
+      }
+
+      .task-card:hover .delete-btn {
+        opacity: 1;
+      }
+
+      .delete-btn:hover {
+        color: #e05555;
+        background: rgba(224, 85, 85, 0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header -->
+      <div class="header">
+        <h1>Weekly Tasks</h1>
+        <!-- Updated by JS -->
+        <p class="subtitle" id="subtitle">Loading…</p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+      </div>
+
+      <!-- Week Navigation -->
+      <div class="week-nav">
+        <button class="nav-btn" id="prevWeek" title="Previous week">
+          &#8249;
+        </button>
+        <span class="week-label" id="weekLabel"></span>
+        <button class="nav-btn" id="nextWeek" title="Next week">&#8250;</button>
+      </div>
+
+      <!-- Day Tabs -->
+      <div class="tabs" id="tabs"></div>
+
+      <!-- Task Input -->
+      <div class="input-row">
+        <input
+          class="task-input"
+          id="taskInput"
+          type="text"
+          placeholder="Add a task for this day…"
+          maxlength="200"
+          autocomplete="off"
+        />
+        <button class="add-btn" id="addBtn">Add</button>
+      </div>
+
+      <!-- Task List -->
+      <div class="task-list" id="taskList"></div>
+    </div>
+
+    <script>
+      /* ─── Helpers ─────────────────────────────────────────────────────────── */
+
+      /** Format a Date as "YYYY-MM-DD" (local timezone) */
+      function toDateKey(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      /** Return Monday-based start of the week containing `date` (Sunday = index 0) */
+      function weekStart(date) {
+        const d = new Date(date);
+        const day = d.getDay(); // 0 = Sun
+        d.setDate(d.getDate() - day); // go back to Sunday
+        d.setHours(0, 0, 0, 0);
+        return d;
+      }
+
+      /** Add `n` days to a Date and return a new Date */
+      function addDays(date, n) {
+        const d = new Date(date);
+        d.setDate(d.getDate() + n);
+        return d;
+      }
+
+      /** Short month names */
+      const MONTHS = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ];
+
+      /** Short day names */
+      const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+      /* ─── State ───────────────────────────────────────────────────────────── */
+
+      // All tasks are stored in localStorage under a single key as a JSON object:
+      // { "2025-03-14": [ { id, text, done }, … ], … }
+      const STORAGE_KEY = "weeklyTasks_v1";
+
+      let tasks = {}; // in-memory task store (loaded from localStorage)
+      let weekOffset = 0; // 0 = current week, -1 = last week, +1 = next week
+      let selectedDay = toDateKey(new Date()); // ISO date string of active tab
+
+      /** Load tasks from localStorage */
+      function loadTasks() {
+        try {
+          tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch (_) {
+          tasks = {};
+        }
+      }
+
+      /** Persist tasks to localStorage */
+      function saveTasks() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      }
+
+      /** Generate a unique ID for a new task */
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      }
+
+      /* ─── Computed Values ─────────────────────────────────────────────────── */
+
+      /** Return the Date for the start of the displayed week */
+      function currentWeekStart() {
+        const base = addDays(new Date(), weekOffset * 7);
+        return weekStart(base);
+      }
+
+      /** Return an array of 7 Date objects for the displayed week (Sun–Sat) */
+      function weekDays() {
+        const start = currentWeekStart();
+        return Array.from({ length: 7 }, (_, i) => addDays(start, i));
+      }
+
+      /**
+       * Count total and completed tasks across the displayed week.
+       * Returns { total, done }.
+       */
+      function weekProgress() {
+        const days = weekDays();
+        let total = 0,
+          done = 0;
+        days.forEach((d) => {
+          const key = toDateKey(d);
+          const list = tasks[key] || [];
+          total += list.length;
+          done += list.filter((t) => t.done).length;
+        });
+        return { total, done };
+      }
+
+      /* ─── Rendering ───────────────────────────────────────────────────────── */
+
+      /** Render the week label ("Mar 10 – Mar 16, 2025") */
+      function renderWeekLabel() {
+        const days = weekDays();
+        const first = days[0];
+        const last = days[6];
+        const label =
+          `${MONTHS[first.getMonth()]} ${first.getDate()} – ` +
+          `${MONTHS[last.getMonth()]} ${last.getDate()}, ${last.getFullYear()}`;
+        document.getElementById("weekLabel").textContent = label;
+      }
+
+      /** Render the progress bar and subtitle */
+      function renderProgress() {
+        const { total, done } = weekProgress();
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+        document.getElementById("progressBar").style.width = pct + "%";
+        document.getElementById("subtitle").textContent =
+          total === 0
+            ? "No tasks this week"
+            : `${done} of ${total} task${total !== 1 ? "s" : ""} complete`;
+      }
+
+      /** Render the 7 day tabs */
+      function renderTabs() {
+        const today = toDateKey(new Date());
+        const days = weekDays();
+        const container = document.getElementById("tabs");
+        container.innerHTML = "";
+
+        days.forEach((d) => {
+          const key = toDateKey(d);
+          const hasTasks = (tasks[key] || []).length > 0;
+
+          const tab = document.createElement("button");
+          tab.className =
+            "tab" +
+            (key === selectedDay ? " active" : "") +
+            (key === today ? " today" : "") +
+            (hasTasks ? " has-tasks" : "");
+
+          tab.innerHTML = `
+          <span class="day-name">${DAYS[d.getDay()]}</span>
+          <span class="day-num">${d.getDate()}</span>
+          <span class="dot"></span>
+        `;
+
+          tab.addEventListener("click", () => {
+            selectedDay = key;
+            renderAll();
+          });
+
+          container.appendChild(tab);
+        });
+      }
+
+      /** Render the task list for the selected day */
+      function renderTaskList() {
+        const list = tasks[selectedDay] || [];
+        const container = document.getElementById("taskList");
+        container.innerHTML = "";
+
+        if (list.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "empty-state";
+          empty.textContent = "No tasks yet — add one above!";
+          container.appendChild(empty);
+          return;
+        }
+
+        list.forEach((task) => {
+          const card = document.createElement("div");
+          card.className = "task-card" + (task.done ? " done" : "");
+
+          // Clicking the card (anywhere except the × button) toggles done
+          card.addEventListener("click", (e) => {
+            if (!e.target.closest(".delete-btn")) {
+              toggleTask(task.id);
+            }
+          });
+
+          card.innerHTML = `
+          <span class="check" title="Toggle complete">&#10003;</span>
+          <span class="task-text">${escapeHtml(task.text)}</span>
+          <button class="delete-btn" title="Delete task">&#215;</button>
+        `;
+
+          // Delete button
+          card.querySelector(".delete-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            deleteTask(task.id);
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+      /** Render everything */
+      function renderAll() {
+        renderWeekLabel();
+        renderProgress();
+        renderTabs();
+        renderTaskList();
+      }
+
+      /** Escape HTML special characters to safely insert text into innerHTML */
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      /* ─── Actions ─────────────────────────────────────────────────────────── */
+
+      /** Add a task to the selected day */
+      function addTask(text) {
+        text = text.trim();
+        if (!text) return;
+
+        if (!tasks[selectedDay]) tasks[selectedDay] = [];
+        tasks[selectedDay].push({ id: uid(), text, done: false });
+
+        saveTasks();
+        renderAll();
+
+        // Clear the input field
+        document.getElementById("taskInput").value = "";
+      }
+
+      /** Toggle the done state of a task by ID */
+      function toggleTask(id) {
+        const list = tasks[selectedDay] || [];
+        const task = list.find((t) => t.id === id);
+        if (task) {
+          task.done = !task.done;
+          saveTasks();
+          renderAll();
+        }
+      }
+
+      /** Delete a task by ID */
+      function deleteTask(id) {
+        if (!tasks[selectedDay]) return;
+        tasks[selectedDay] = tasks[selectedDay].filter((t) => t.id !== id);
+        saveTasks();
+        renderAll();
+      }
+
+      /* ─── Event Listeners ─────────────────────────────────────────────────── */
+
+      // Add button click
+      document.getElementById("addBtn").addEventListener("click", () => {
+        addTask(document.getElementById("taskInput").value);
+      });
+
+      // Enter key in the input
+      document.getElementById("taskInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          addTask(document.getElementById("taskInput").value);
+        }
+      });
+
+      // Previous week
+      document.getElementById("prevWeek").addEventListener("click", () => {
+        weekOffset -= 1;
+        // When navigating weeks, select the first day (Sunday) of that week
+        selectedDay = toDateKey(currentWeekStart());
+        renderAll();
+      });
+
+      // Next week
+      document.getElementById("nextWeek").addEventListener("click", () => {
+        weekOffset += 1;
+        selectedDay = toDateKey(currentWeekStart());
+        renderAll();
+      });
+
+      /* ─── Init ────────────────────────────────────────────────────────────── */
+
+      loadTasks();
+      renderAll();
+    </script>
+  </body>
+</html>
