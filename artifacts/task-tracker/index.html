@@ -137,6 +137,103 @@
       line-height: 1.65;
     }
 
+    /* ─── Countdown ──────────────────────────────────────────────────────────── */
+    .countdown-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-pips {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pip {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-sub);
+      background: var(--bg);
+      transition: all var(--transition);
+    }
+
+    .pip.done {
+      background: var(--pink);
+      border-color: var(--pink-dark);
+      color: #fff;
+    }
+
+    .pip.active {
+      background: var(--blue);
+      border-color: var(--blue-dark);
+      color: #fff;
+      box-shadow: 0 0 0 3px rgba(168,216,244,0.35);
+    }
+
+    .countdown-text {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .countdown-day-label {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .countdown-days-left {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ─── Completion Banner ──────────────────────────────────────────────────── */
+    .completion-banner {
+      display: none;
+      background: linear-gradient(135deg, var(--pink-pale) 0%, var(--blue-pale) 100%);
+      border: 2px solid var(--pink);
+      border-radius: var(--radius-card);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-btn);
+      text-align: center;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .completion-banner.visible { display: flex; }
+
+    .completion-banner h2 {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .completion-banner p {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
     /* ─── Progress Bar ──────────────────────────────────────────────────────── */
     .progress-wrap {
       background: var(--pink-pale);
@@ -650,6 +747,21 @@
     <p class="description-body">This tracker was built during a 5-day AI Bootcamp to help keep tabs on daily tasks, challenges, and progress throughout the program. Each day of the bootcamp brings new concepts, projects, and hands-on experience — this tool makes sure nothing gets missed along the way. Check off tasks as you complete them, stay organized day by day, and watch your progress build from Day 1 to Day 5.</p>
   </div>
 
+  <!-- Bootcamp Countdown -->
+  <div class="countdown-box" id="countdownBox">
+    <div class="countdown-pips" id="countdownPips"></div>
+    <div class="countdown-text">
+      <div class="countdown-day-label" id="countdownLabel"></div>
+      <div class="countdown-days-left" id="countdownSub"></div>
+    </div>
+  </div>
+
+  <!-- Completion Banner (shown when all Day 5 tasks are done) -->
+  <div class="completion-banner" id="completionBanner">
+    <h2>You did it — Bootcamp Complete!</h2>
+    <p>Five days of AI, five days of building, learning, and pushing through challenges. You showed up every single day and finished strong. That's something to be proud of. The skills you've picked up this week are just the beginning — go build something amazing.</p>
+  </div>
+
   <div class="progress-wrap">
     <div class="progress-bar" id="progressBar" style="width:0%"></div>
   </div>
@@ -740,6 +852,61 @@
   function dayCount(key) {
     const list = tasks[key] || [];
     return { total: list.length, done: list.filter(t => t.done).length };
+  }
+
+  /* ─── Bootcamp Config ────────────────────────────────────────────────────── */
+  const BOOTCAMP_DAYS = ['2026-03-16','2026-03-17','2026-03-18','2026-03-19','2026-03-20'];
+  const FRIDAY_KEY    = '2026-03-20';
+
+  function renderCountdown() {
+    const todayKey = toKey(new Date());
+    const dayIndex = BOOTCAMP_DAYS.indexOf(todayKey); /* 0-4 during camp, -1 outside */
+
+    /* Pips */
+    const pipsEl = document.getElementById('countdownPips');
+    pipsEl.innerHTML = '';
+    BOOTCAMP_DAYS.forEach((key, i) => {
+      const pip = document.createElement('div');
+      const dayNum = i + 1;
+      pip.textContent = dayNum;
+      if (dayIndex < 0 && todayKey > FRIDAY_KEY) {
+        pip.className = 'pip done'; /* all done after camp */
+      } else if (i < dayIndex) {
+        pip.className = 'pip done';
+      } else if (i === dayIndex) {
+        pip.className = 'pip active';
+      } else {
+        pip.className = 'pip';
+      }
+      pipsEl.appendChild(pip);
+    });
+
+    /* Label + sub */
+    const label = document.getElementById('countdownLabel');
+    const sub   = document.getElementById('countdownSub');
+
+    if (todayKey < BOOTCAMP_DAYS[0]) {
+      label.textContent = 'Bootcamp starts Monday!';
+      sub.textContent   = 'Get ready — it\'s almost time.';
+    } else if (dayIndex >= 0) {
+      const daysLeft = 4 - dayIndex; /* days remaining after today */
+      label.textContent = `Day ${dayIndex + 1} of 5`;
+      sub.textContent   = daysLeft === 0
+        ? 'Last day — finish strong!'
+        : `${daysLeft} day${daysLeft !== 1 ? 's' : ''} left in the bootcamp`;
+    } else {
+      label.textContent = 'Bootcamp Complete';
+      sub.textContent   = 'All 5 days finished — well done!';
+    }
+
+    /* Completion banner: show when ALL Friday tasks (regular + coding) are done */
+    const fridayTasks  = tasks[FRIDAY_KEY]       || [];
+    const fridayCoding = codingTasks[FRIDAY_KEY] || [];
+    const totalFriday  = fridayTasks.length + fridayCoding.length;
+    const doneFriday   = fridayTasks.filter(t => t.done).length + fridayCoding.filter(t => t.done).length;
+    const campOver     = todayKey >= FRIDAY_KEY;
+    const allDone      = totalFriday > 0 && doneFriday === totalFriday;
+    document.getElementById('completionBanner').classList.toggle('visible', campOver && allDone);
   }
 
   /* ─── Confetti ───────────────────────────────────────────────────────────── */
