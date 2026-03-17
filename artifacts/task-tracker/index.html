@@ -752,14 +752,14 @@
   /* ─── View Switching ─────────────────────────────────────────────────────── */
   function showWeekView() {
     selectedDay = null;
-    document.getElementById('weekView').style.display = '';
+    document.getElementById('weekView').style.display = 'flex';
     document.getElementById('dayView').style.display  = 'none';
     renderAll();
   }
   function showDayView(key) {
     selectedDay = key;
     document.getElementById('weekView').style.display = 'none';
-    document.getElementById('dayView').style.display  = '';
+    document.getElementById('dayView').style.display  = 'flex';
     renderDayDetail(key);
   }
 
