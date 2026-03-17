@@ -292,6 +292,90 @@
 
     .user-edit-link:hover { color: var(--text); }
 
+    /* ─── Inline Profile Editor ──────────────────────────────────────────────── */
+    #profileEditor {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-top: 4px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    #profileEditor.open { display: flex; }
+
+    .profile-editor-sections {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .profile-editor-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .profile-editor-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .profile-name-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .profile-name-input {
+      flex: 1;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .profile-name-input:focus { border-color: var(--pink); }
+
+    .profile-save-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--transition), transform 0.1s;
+    }
+
+    .profile-save-btn:hover { background: var(--pink-dark); }
+    .profile-save-btn:active { transform: scale(0.97); }
+
+    .profile-editor-divider {
+      width: 1.5px;
+      background: var(--border);
+      border-radius: 2px;
+      align-self: stretch;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) { .profile-editor-divider { display: none; } }
+
     /* ─── FAB + Color Popup ──────────────────────────────────────────────────── */
     #colorFab {
       position: fixed;
@@ -1085,6 +1169,29 @@
       <span class="user-greeting-text" id="greetingText"></span>
       <button class="user-edit-link" id="editProfileBtn">Edit profile</button>
     </div>
+
+    <!-- Inline profile editor -->
+    <div id="profileEditor">
+      <div class="profile-editor-sections">
+
+        <div class="profile-editor-section">
+          <div class="profile-editor-label">Edit name</div>
+          <div class="profile-name-row">
+            <input class="profile-name-input" id="profileNameInput" type="text" placeholder="Your first name" maxlength="32">
+            <button class="profile-save-btn" id="profileSaveBtn">Save</button>
+          </div>
+        </div>
+
+        <div class="profile-editor-divider"></div>
+
+        <div class="profile-editor-section">
+          <div class="profile-editor-label">Edit color</div>
+          <div class="ob-colors" id="profileColors" style="gap:10px"></div>
+        </div>
+
+      </div>
+    </div>
+
     <p class="subtitle" id="subtitle">Loading…</p>
   </div>
 
@@ -1880,24 +1987,41 @@
     });
   }
 
-  /* ─── Edit Profile ───────────────────────────────────────────────────────── */
-  document.getElementById('editProfileBtn').addEventListener('click', () => {
-    localStorage.removeItem('ob_name');
-    localStorage.removeItem('ob_color');
-    localStorage.removeItem('ob_color_dark');
-    obSelectedColor = null;
-    document.getElementById('obNameInput').value = '';
-    document.getElementById('obContinueBtn').disabled = true;
-    document.getElementById('obContinueBtn').classList.remove('ready');
-    /* Reset color button selections */
-    document.querySelectorAll('#obColors .ob-color-btn').forEach(b => b.classList.remove('selected'));
-    /* Reset accent to default */
-    applyAccent(ACCENT_COLORS[0]);
-    document.getElementById('onboardingScreen').style.display = 'flex';
-    document.getElementById('weekView').style.display = 'none';
-    document.getElementById('colorFab').classList.remove('visible');
-    setTimeout(() => document.getElementById('obNameInput').focus(), 100);
-  });
+  /* ─── Inline Profile Editor ──────────────────────────────────────────────── */
+  function initProfileEditor() {
+    const btn    = document.getElementById('editProfileBtn');
+    const panel  = document.getElementById('profileEditor');
+    const nameIn = document.getElementById('profileNameInput');
+    const saveBtn= document.getElementById('profileSaveBtn');
+
+    function buildProfileColors() {
+      buildColorBtns('profileColors', c => {
+        localStorage.setItem('ob_color', c.hex);
+        localStorage.setItem('ob_color_dark', c.dark);
+        applyAccent(c);
+      });
+    }
+
+    btn.addEventListener('click', () => {
+      const isOpen = panel.classList.toggle('open');
+      if (isOpen) {
+        nameIn.value = localStorage.getItem('ob_name') || '';
+        buildProfileColors();
+        setTimeout(() => nameIn.focus(), 60);
+      }
+    });
+
+    function saveName() {
+      const val = nameIn.value.trim();
+      if (!val) return;
+      localStorage.setItem('ob_name', val);
+      renderAll();
+      panel.classList.remove('open');
+    }
+
+    saveBtn.addEventListener('click', saveName);
+    nameIn.addEventListener('keydown', e => { if (e.key === 'Enter') saveName(); });
+  }
 
   /* ─── Init ───────────────────────────────────────────────────────────────── */
   document.getElementById('prevWeek').addEventListener('click', () => { weekOffset--; renderAll(); });
@@ -1906,6 +2030,7 @@
   load();
   initFab();
   initOnboarding();
+  initProfileEditor();
   renderAll();
 </script>
 </body>
