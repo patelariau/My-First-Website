@@ -1733,19 +1733,34 @@
 
   /* ─── Accent Colors ──────────────────────────────────────────────────────── */
   const ACCENT_COLORS = [
-    { name: 'Green',  hex: '#6EE7B7', dark: '#3DD6A0' },
-    { name: 'Blue',   hex: '#60A5FA', dark: '#3B8DEF' },
-    { name: 'Pink',   hex: '#F9A8C9', dark: '#F17BB0' },
-    { name: 'Purple', hex: '#7F77DD', dark: '#6059C8' },
-    { name: 'Red',    hex: '#F87171', dark: '#EF4444' },
-    { name: 'Orange', hex: '#FDBA74', dark: '#F99446' },
+    { name: 'Green',  hex: '#6EE7B7', dark: '#3DD6A0', pale: '#e0f8ee', ultra: '#f0fcf8', border: '#b8ecd8', bg: '#F2FAF6', textMuted: '#6a9a80', textSub: '#9ac8b0' },
+    { name: 'Blue',   hex: '#60A5FA', dark: '#3B8DEF', pale: '#deeeff', ultra: '#f0f6ff', border: '#b8d4f8', bg: '#F2F6FA', textMuted: '#5070a0', textSub: '#90b0d8' },
+    { name: 'Pink',   hex: '#F9A8C9', dark: '#F17BB0', pale: '#feeaf3', ultra: '#fff6fa', border: '#f8cce0', bg: '#FAF2F6', textMuted: '#a06880', textSub: '#d098b0' },
+    { name: 'Purple', hex: '#7F77DD', dark: '#6059C8', pale: '#eceaff', ultra: '#f6f5ff', border: '#c4c0f0', bg: '#F6F4FA', textMuted: '#7070a8', textSub: '#a8a8d0' },
+    { name: 'Red',    hex: '#F87171', dark: '#EF4444', pale: '#feecec', ultra: '#fff6f6', border: '#f8c4c4', bg: '#FAF2F2', textMuted: '#a06060', textSub: '#d09090' },
+    { name: 'Orange', hex: '#FDBA74', dark: '#F99446', pale: '#fef3e2', ultra: '#fff8f2', border: '#f8d8b0', bg: '#FAF5F0', textMuted: '#a07040', textSub: '#d0a870' },
   ];
 
-  function applyAccent(hex, dark) {
-    document.documentElement.style.setProperty('--accent',      hex);
-    document.documentElement.style.setProperty('--accent-dark', dark);
-    document.getElementById('obContinueBtn').style.background = hex;
-    document.getElementById('colorFab').style.background      = hex;
+  function accentByHex(hex) {
+    return ACCENT_COLORS.find(c => c.hex === hex) || ACCENT_COLORS[0];
+  }
+
+  function applyAccent(c) {
+    const d = document.documentElement;
+    d.style.setProperty('--accent',      c.hex);
+    d.style.setProperty('--accent-dark', c.dark);
+    d.style.setProperty('--pink',        c.hex);
+    d.style.setProperty('--pink-dark',   c.dark);
+    d.style.setProperty('--pink-pale',   c.pale);
+    d.style.setProperty('--pink-ultra',  c.ultra);
+    d.style.setProperty('--border',      c.border);
+    d.style.setProperty('--bg',          c.bg);
+    d.style.setProperty('--text-muted',  c.textMuted);
+    d.style.setProperty('--text-sub',    c.textSub);
+    const fab = document.getElementById('colorFab');
+    const btn = document.getElementById('obContinueBtn');
+    if (fab) fab.style.background = c.hex;
+    if (btn) btn.style.background = c.hex;
   }
 
   /* ─── Onboarding ─────────────────────────────────────────────────────────── */
@@ -1775,7 +1790,7 @@
     const savedDark  = localStorage.getItem('ob_color_dark');
 
     if (savedName && savedColor) {
-      applyAccent(savedColor, savedDark || savedColor);
+      applyAccent(accentByHex(savedColor));
       hideOnboarding();
       return;
     }
@@ -1783,7 +1798,7 @@
     /* Build color buttons for onboarding */
     buildColorBtns('obColors', c => {
       obSelectedColor = c;
-      applyAccent(c.hex, c.dark);
+      applyAccent(c);
       checkObReady();
     });
 
@@ -1836,16 +1851,9 @@
     buildColorBtns('popupColors', c => {
       localStorage.setItem('ob_color', c.hex);
       localStorage.setItem('ob_color_dark', c.dark);
-      applyAccent(c.hex, c.dark);
+      applyAccent(c);
       popup.classList.remove('open');
-      /* Rebuild popup colors to update selection ring */
-      buildColorBtns('popupColors', c2 => {
-        localStorage.setItem('ob_color', c2.hex);
-        localStorage.setItem('ob_color_dark', c2.dark);
-        applyAccent(c2.hex, c2.dark);
-        popup.classList.remove('open');
-        buildFabColors();
-      });
+      buildFabColors();
     });
 
     fab.addEventListener('click', e => {
@@ -1866,7 +1874,7 @@
     buildColorBtns('popupColors', c => {
       localStorage.setItem('ob_color', c.hex);
       localStorage.setItem('ob_color_dark', c.dark);
-      applyAccent(c.hex, c.dark);
+      applyAccent(c);
       document.getElementById('colorPopup').classList.remove('open');
       buildFabColors();
     });
@@ -1884,7 +1892,7 @@
     /* Reset color button selections */
     document.querySelectorAll('#obColors .ob-color-btn').forEach(b => b.classList.remove('selected'));
     /* Reset accent to default */
-    applyAccent('#9EDBC0', '#6ec4a4');
+    applyAccent(ACCENT_COLORS[0]);
     document.getElementById('onboardingScreen').style.display = 'flex';
     document.getElementById('weekView').style.display = 'none';
     document.getElementById('colorFab').classList.remove('visible');
