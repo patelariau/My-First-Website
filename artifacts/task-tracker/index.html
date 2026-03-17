@@ -111,6 +111,32 @@
       color: var(--text-muted);
     }
 
+    .description-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .description-tagline {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--pink-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .description-body {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
     /* ─── Progress Bar ──────────────────────────────────────────────────────── */
     .progress-wrap {
       background: var(--pink-pale);
@@ -617,6 +643,11 @@
   <div class="header">
     <h1 id="mainHeading">AI Bootcamp Tasks</h1>
     <p class="subtitle" id="subtitle">Loading…</p>
+  </div>
+
+  <div class="description-box">
+    <div class="description-tagline">A 5-day journey into the world of Artificial Intelligence</div>
+    <p class="description-body">This tracker was built during a 5-day AI Bootcamp to help keep tabs on daily tasks, challenges, and progress throughout the program. Each day of the bootcamp brings new concepts, projects, and hands-on experience — this tool makes sure nothing gets missed along the way. Check off tasks as you complete them, stay organized day by day, and watch your progress build from Day 1 to Day 5.</p>
   </div>
 
   <div class="progress-wrap">
