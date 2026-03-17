@@ -1,0 +1,28 @@
+Add a welcome/onboarding page to my weekly task tracker that appears before the main app. Here is exactly how it should work:
+Onboarding page (shown on first visit):
+
+A clean, centered page that asks for the user's name with a text input field and a "Continue" button. Pressing Enter should also continue.
+Below the name input, show a color picker section that says "Pick your accent color" with at least 6 colored circle buttons to choose from: Red (#F87171), Pink (#F9A8C9), Blue (#60A5FA), Green (#6EE7B7), Purple (#7F77DD), and Orange (#FDBA74).
+The selected color circle should have a visible ring or checkmark around it so the user knows which one is active.
+The "Continue" button should be styled in whatever accent color the user picked.
+Do not let the user continue unless they have typed a name and selected a color.
+Save the name and chosen color to localStorage so it is remembered on future visits.
+
+Home page changes:
+
+At the top of the main app, display a personalized greeting using the saved name — for example "Welcome, Alex!" styled with the heading font, large and friendly.
+Apply the chosen accent color across the whole app everywhere the current accent color is used — progress bar, active tab, Add button, focus rings, and so on. Do this by updating the --accent CSS variable dynamically with JavaScript using document.documentElement.style.setProperty('--accent', chosenColor).
+
+Color edit button:
+
+Add a small circular button fixed in the bottom right corner of the home page (like a floating action button) with a palette icon or the text "🎨".
+Clicking it opens a small popup or panel that shows the same color circle options from the onboarding screen.
+Selecting a new color instantly updates the accent color across the whole app and saves the new choice to localStorage.
+The panel should close when the user clicks outside of it or selects a color.
+
+Returning visitors:
+
+If a name and color are already saved in localStorage, skip the onboarding page entirely and go straight to the home page with the saved name and color already applied.
+Add a small "Edit profile" or "✏️" link near the greeting that clears localStorage and reloads the onboarding page if the user wants to start fresh.
+
+Keep all existing task tracking functionality completely unchanged. Only add the onboarding flow, greeting, and color customization on top of what already exists.

@@ -33,6 +33,9 @@
       --shadow-btn:    0 4px 14px rgba(120,200,170,0.30);
       --shadow-day:    0 3px 14px rgba(120,190,230,0.12);
 
+      --accent:        #9EDBC0;
+      --accent-dark:   #6ec4a4;
+
       --radius-card:   16px;
       --radius-pill:   99px;
       --radius-sm:     10px;
@@ -41,6 +44,9 @@
 
     @media (prefers-color-scheme: dark) {
       :root {
+        --accent:        #4a9e7a;
+        --accent-dark:   #38806a;
+
         --pink:          #4a9e7a;
         --pink-dark:     #38806a;
         --pink-pale:     #10281e;
@@ -137,6 +143,206 @@
       line-height: 1.65;
     }
 
+    /* ─── Onboarding Screen ─────────────────────────────────────────────────── */
+    #onboardingScreen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 24px;
+    }
+
+    .ob-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: 0 8px 32px rgba(120,200,170,0.18);
+      padding: 40px 36px 36px;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .ob-title {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .ob-subtitle {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .ob-field-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .ob-name-input {
+      width: 100%;
+      padding: 11px 18px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .ob-name-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(158,219,192,0.3);
+    }
+
+    .ob-colors {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ob-color-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      outline: none;
+    }
+
+    .ob-color-btn:hover { transform: scale(1.12); }
+
+    .ob-color-btn.selected {
+      border-color: var(--text);
+      box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--text);
+    }
+
+    .ob-continue-btn {
+      padding: 13px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+      opacity: 0.45;
+    }
+
+    .ob-continue-btn.ready {
+      opacity: 1;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .ob-continue-btn.ready:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    /* ─── User Greeting ──────────────────────────────────────────────────────── */
+    .user-greeting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .user-greeting-text {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .user-edit-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      border: none;
+      background: none;
+      padding: 0;
+      transition: color var(--transition);
+    }
+
+    .user-edit-link:hover { color: var(--text); }
+
+    /* ─── FAB + Color Popup ──────────────────────────────────────────────────── */
+    #colorFab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: none;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+      cursor: pointer;
+      font-size: 1.3rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    #colorFab:hover { transform: scale(1.1); box-shadow: 0 6px 24px rgba(0,0,0,0.22); }
+
+    #colorFab.visible { display: flex; }
+
+    #colorPopup {
+      position: fixed;
+      bottom: 86px;
+      right: 24px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+      z-index: 201;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #colorPopup.open { display: flex; }
+
+    .popup-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .popup-colors { display: flex; gap: 10px; }
+
     /* ─── Countdown ──────────────────────────────────────────────────────────── */
     .countdown-box {
       background: var(--bg-card);
@@ -173,8 +379,8 @@
     }
 
     .pip.done {
-      background: var(--pink);
-      border-color: var(--pink-dark);
+      background: var(--accent);
+      border-color: var(--accent-dark);
       color: #fff;
     }
 
@@ -208,7 +414,7 @@
     .completion-banner {
       display: none;
       background: linear-gradient(135deg, var(--pink-pale) 0%, var(--blue-pale) 100%);
-      border: 2px solid var(--pink);
+      border: 2px solid var(--accent);
       border-radius: var(--radius-card);
       padding: 22px 24px;
       box-shadow: var(--shadow-btn);
@@ -245,7 +451,7 @@
 
     .progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, var(--pink) 0%, var(--blue) 100%);
+      background: var(--accent);
       border-radius: var(--radius-pill);
       transition: width 0.55s cubic-bezier(.4,0,.2,1);
     }
@@ -286,8 +492,8 @@
     }
 
     .nav-btn:hover {
-      background: var(--pink);
-      border-color: var(--pink);
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
       transform: scale(1.08);
       box-shadow: var(--shadow-btn);
@@ -318,11 +524,11 @@
     .day-card:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 26px rgba(120,200,170,0.18);
-      border-color: var(--pink);
+      border-color: var(--accent);
     }
 
     .day-card.is-today {
-      border-color: var(--pink);
+      border-color: var(--accent);
       box-shadow: 0 4px 20px rgba(120,200,170,0.22);
     }
 
@@ -359,15 +565,15 @@
       font-weight: 700;
       color: var(--text-muted);
       background: var(--pink-pale);
-      border: 1.5px solid var(--pink);
+      border: 1.5px solid var(--accent);
       border-radius: var(--radius-pill);
       padding: 2px 10px;
       white-space: nowrap;
     }
 
     .day-card.is-today .day-badge {
-      background: var(--pink);
-      border-color: var(--pink-dark);
+      background: var(--accent);
+      border-color: var(--accent-dark);
       color: #fff;
     }
 
@@ -382,7 +588,7 @@
 
     .day-mini-bar {
       height: 100%;
-      background: linear-gradient(90deg, var(--pink) 0%, var(--blue) 100%);
+      background: var(--accent);
       border-radius: var(--radius-pill);
       transition: width 0.4s ease;
     }
@@ -410,7 +616,7 @@
 
     .back-btn:hover {
       background: var(--pink-pale);
-      border-color: var(--pink);
+      border-color: var(--accent);
       color: var(--text);
       transform: translateX(-2px);
     }
@@ -439,7 +645,7 @@
 
     .detail-progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, var(--pink) 0%, var(--blue) 100%);
+      background: var(--accent);
       border-radius: var(--radius-pill);
       transition: width 0.5s cubic-bezier(.4,0,.2,1);
     }
@@ -557,8 +763,8 @@
     }
 
     .task-input:focus {
-      border-color: var(--pink);
-      box-shadow: 0 0 0 3px rgba(249,168,201,0.22);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(158,219,192,0.3);
     }
 
     .cat-select {
@@ -581,7 +787,7 @@
       padding: 9px 20px;
       border: none;
       border-radius: var(--radius-pill);
-      background: var(--pink);
+      background: var(--accent);
       color: #fff;
       font-family: 'Nunito', sans-serif;
       font-size: 0.92rem;
@@ -593,7 +799,7 @@
     }
 
     .add-btn:hover {
-      background: var(--pink-dark);
+      background: var(--accent-dark);
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(249,168,201,0.5);
     }
@@ -618,14 +824,14 @@
       position: relative;
     }
 
-    /* Every 3rd cycle: pink / blue / green left border */
-    .task-row:nth-child(3n+1) { border-left-color: var(--pink); }
+    /* Every 3rd cycle: accent / blue / green left border */
+    .task-row:nth-child(3n+1) { border-left-color: var(--accent); }
     .task-row:nth-child(3n+2) { border-left-color: var(--blue); }
     .task-row:nth-child(3n)   { border-left-color: var(--green); }
 
     .task-row:hover {
       background: var(--pink-pale);
-      border-color: var(--pink);
+      border-color: var(--accent);
       border-left-width: 4px;
       transform: translateX(3px);
       box-shadow: 0 2px 10px rgba(249,168,201,0.18);
@@ -657,8 +863,8 @@
     }
 
     .task-row.done .task-check {
-      background: var(--pink);
-      border-color: var(--pink-dark);
+      background: var(--accent);
+      border-color: var(--accent-dark);
       color: #fff;
     }
 
@@ -751,11 +957,36 @@
 </head>
 <body>
 
-<!-- ── Week View ─────────────────────────────────────────────────────────── -->
-<div class="app" id="weekView">
+<!-- ── Onboarding Screen ──────────────────────────────────────────────────── -->
+<div id="onboardingScreen">
+  <div class="ob-card">
+    <div>
+      <div class="ob-title">Welcome to AI Bootcamp Tasks</div>
+      <div class="ob-subtitle">Set up your profile to get started</div>
+    </div>
 
-  <div class="header">
-    <h1 id="mainHeading">AI Bootcamp Tasks</h1>
+    <div>
+      <div class="ob-field-label">Your name</div>
+      <input class="ob-name-input" id="obNameInput" type="text" placeholder="Enter your first name…" maxlength="40" autocomplete="off" />
+    </div>
+
+    <div>
+      <div class="ob-field-label">Pick your accent color</div>
+      <div class="ob-colors" id="obColors"></div>
+    </div>
+
+    <button class="ob-continue-btn" id="obContinueBtn" disabled>Continue</button>
+  </div>
+</div>
+
+<!-- ── Week View ─────────────────────────────────────────────────────────── -->
+<div class="app" id="weekView" style="display:none">
+
+  <div>
+    <div class="user-greeting" id="userGreeting">
+      <span class="user-greeting-text" id="greetingText"></span>
+      <button class="user-edit-link" id="editProfileBtn">Edit profile</button>
+    </div>
     <p class="subtitle" id="subtitle">Loading…</p>
   </div>
 
@@ -795,6 +1026,14 @@
 
 <!-- ── Day Detail View ───────────────────────────────────────────────────── -->
 <div class="app" id="dayView" style="display:none"></div>
+
+<!-- ── Color FAB ─────────────────────────────────────────────────────────── -->
+<button id="colorFab" title="Change accent color">&#127912;</button>
+
+<div id="colorPopup">
+  <div class="popup-label">Accent color</div>
+  <div class="popup-colors" id="popupColors"></div>
+</div>
 
 <script>
   /* ─── Constants ─────────────────────────────────────────────────────────── */
@@ -1068,7 +1307,10 @@
 
   /* ─── Render: Week View ──────────────────────────────────────────────────── */
   function renderHeading() {
-    document.getElementById('mainHeading').textContent = 'AI Bootcamp Tasks';
+    const el = document.getElementById('greetingText');
+    if (!el) return;
+    const name = localStorage.getItem('ob_name') || '';
+    el.textContent = name ? `Welcome, ${name}!` : 'AI Bootcamp Tasks';
   }
   function renderWeekLabel() {
     const days = weekDays();
@@ -1279,11 +1521,173 @@
     }
   }
 
+  /* ─── Accent Colors ──────────────────────────────────────────────────────── */
+  const ACCENT_COLORS = [
+    { name: 'Green',  hex: '#6EE7B7', dark: '#3DD6A0' },
+    { name: 'Blue',   hex: '#60A5FA', dark: '#3B8DEF' },
+    { name: 'Pink',   hex: '#F9A8C9', dark: '#F17BB0' },
+    { name: 'Purple', hex: '#7F77DD', dark: '#6059C8' },
+    { name: 'Red',    hex: '#F87171', dark: '#EF4444' },
+    { name: 'Orange', hex: '#FDBA74', dark: '#F99446' },
+  ];
+
+  function applyAccent(hex, dark) {
+    document.documentElement.style.setProperty('--accent',      hex);
+    document.documentElement.style.setProperty('--accent-dark', dark);
+    document.getElementById('obContinueBtn').style.background = hex;
+    document.getElementById('colorFab').style.background      = hex;
+  }
+
+  /* ─── Onboarding ─────────────────────────────────────────────────────────── */
+  let obSelectedColor = null;
+
+  function buildColorBtns(containerId, onSelect) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    const savedHex = localStorage.getItem('ob_color');
+    ACCENT_COLORS.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'ob-color-btn' + (savedHex === c.hex ? ' selected' : '');
+      btn.style.background = c.hex;
+      btn.title = c.name;
+      btn.addEventListener('click', () => {
+        container.querySelectorAll('.ob-color-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        onSelect(c);
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function initOnboarding() {
+    const savedName  = localStorage.getItem('ob_name');
+    const savedColor = localStorage.getItem('ob_color');
+    const savedDark  = localStorage.getItem('ob_color_dark');
+
+    if (savedName && savedColor) {
+      applyAccent(savedColor, savedDark || savedColor);
+      hideOnboarding();
+      return;
+    }
+
+    /* Build color buttons for onboarding */
+    buildColorBtns('obColors', c => {
+      obSelectedColor = c;
+      applyAccent(c.hex, c.dark);
+      checkObReady();
+    });
+
+    const nameInput = document.getElementById('obNameInput');
+    const continueBtn = document.getElementById('obContinueBtn');
+
+    nameInput.addEventListener('input', checkObReady);
+    nameInput.addEventListener('keydown', e => { if (e.key === 'Enter' && isObReady()) completeOnboarding(); });
+    continueBtn.addEventListener('click', () => { if (isObReady()) completeOnboarding(); });
+
+    /* Show onboarding, hide main app */
+    document.getElementById('onboardingScreen').style.display = 'flex';
+    document.getElementById('weekView').style.display = 'none';
+    document.getElementById('colorFab').classList.remove('visible');
+    setTimeout(() => nameInput.focus(), 100);
+  }
+
+  function isObReady() {
+    const name = document.getElementById('obNameInput').value.trim();
+    return name.length > 0 && obSelectedColor !== null;
+  }
+
+  function checkObReady() {
+    const ready = isObReady();
+    const btn = document.getElementById('obContinueBtn');
+    btn.disabled = !ready;
+    btn.classList.toggle('ready', ready);
+  }
+
+  function completeOnboarding() {
+    const name = document.getElementById('obNameInput').value.trim();
+    localStorage.setItem('ob_name', name);
+    localStorage.setItem('ob_color', obSelectedColor.hex);
+    localStorage.setItem('ob_color_dark', obSelectedColor.dark);
+    hideOnboarding();
+    renderAll();
+  }
+
+  function hideOnboarding() {
+    document.getElementById('onboardingScreen').style.display = 'none';
+    document.getElementById('weekView').style.display = 'flex';
+    document.getElementById('colorFab').classList.add('visible');
+  }
+
+  /* ─── FAB Color Picker ───────────────────────────────────────────────────── */
+  function initFab() {
+    const fab   = document.getElementById('colorFab');
+    const popup = document.getElementById('colorPopup');
+
+    buildColorBtns('popupColors', c => {
+      localStorage.setItem('ob_color', c.hex);
+      localStorage.setItem('ob_color_dark', c.dark);
+      applyAccent(c.hex, c.dark);
+      popup.classList.remove('open');
+      /* Rebuild popup colors to update selection ring */
+      buildColorBtns('popupColors', c2 => {
+        localStorage.setItem('ob_color', c2.hex);
+        localStorage.setItem('ob_color_dark', c2.dark);
+        applyAccent(c2.hex, c2.dark);
+        popup.classList.remove('open');
+        buildFabColors();
+      });
+    });
+
+    fab.addEventListener('click', e => {
+      e.stopPropagation();
+      /* Refresh selection state */
+      buildFabColors();
+      popup.classList.toggle('open');
+    });
+
+    document.addEventListener('click', e => {
+      if (!popup.contains(e.target) && e.target !== fab) {
+        popup.classList.remove('open');
+      }
+    });
+  }
+
+  function buildFabColors() {
+    buildColorBtns('popupColors', c => {
+      localStorage.setItem('ob_color', c.hex);
+      localStorage.setItem('ob_color_dark', c.dark);
+      applyAccent(c.hex, c.dark);
+      document.getElementById('colorPopup').classList.remove('open');
+      buildFabColors();
+    });
+  }
+
+  /* ─── Edit Profile ───────────────────────────────────────────────────────── */
+  document.getElementById('editProfileBtn').addEventListener('click', () => {
+    localStorage.removeItem('ob_name');
+    localStorage.removeItem('ob_color');
+    localStorage.removeItem('ob_color_dark');
+    obSelectedColor = null;
+    document.getElementById('obNameInput').value = '';
+    document.getElementById('obContinueBtn').disabled = true;
+    document.getElementById('obContinueBtn').classList.remove('ready');
+    /* Reset color button selections */
+    document.querySelectorAll('#obColors .ob-color-btn').forEach(b => b.classList.remove('selected'));
+    /* Reset accent to default */
+    applyAccent('#9EDBC0', '#6ec4a4');
+    document.getElementById('onboardingScreen').style.display = 'flex';
+    document.getElementById('weekView').style.display = 'none';
+    document.getElementById('colorFab').classList.remove('visible');
+    setTimeout(() => document.getElementById('obNameInput').focus(), 100);
+  });
+
   /* ─── Init ───────────────────────────────────────────────────────────────── */
   document.getElementById('prevWeek').addEventListener('click', () => { weekOffset--; renderAll(); });
   document.getElementById('nextWeek').addEventListener('click', () => { weekOffset++; renderAll(); });
 
   load();
+  initFab();
+  initOnboarding();
   renderAll();
 </script>
 </body>
