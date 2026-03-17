@@ -511,6 +511,23 @@
 
     .coding-row { border-left-color: var(--blue) !important; }
 
+    /* Duration tag */
+    .duration-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      padding: 2px 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+      color: #5a7a8a;
+      background: #dcedf4;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .duration-tag { color: #88b8c8; background: #0e1e28; }
+    }
+
     /* ─── Add Row ────────────────────────────────────────────────────────────── */
     .add-row {
       display: flex;
@@ -957,12 +974,15 @@
   }
 
   /* ─── Task Actions ───────────────────────────────────────────────────────── */
-  function addTask(dateKey, text, category, customLabel) {
+  const DURATIONS = ['15 min', '30 min', '45 min', '1 hr', '1.5 hr', '2 hr', '2+ hr'];
+
+  function addTask(dateKey, text, category, customLabel, duration) {
     text = text.trim();
     if (!text) return;
     if (!tasks[dateKey]) tasks[dateKey] = [];
     const task = { id: uid(), text, category, done: false };
     if (category === 'other' && customLabel && customLabel.trim()) task.customLabel = customLabel.trim();
+    if (duration) task.duration = duration;
     tasks[dateKey].push(task);
     save(); renderAll();
   }
@@ -981,11 +1001,13 @@
   }
 
   /* ─── Coding Task Actions ────────────────────────────────────────────────── */
-  function addCodingTask(dateKey, text) {
+  function addCodingTask(dateKey, text, duration) {
     text = text.trim();
     if (!text) return;
     if (!codingTasks[dateKey]) codingTasks[dateKey] = [];
-    codingTasks[dateKey].push({ id: uid(), text, done: false });
+    const task = { id: uid(), text, done: false };
+    if (duration) task.duration = duration;
+    codingTasks[dateKey].push(task);
     save(); renderAll();
   }
   function toggleCodingTask(dateKey, id) {
@@ -1020,10 +1042,12 @@
   function makeTaskRow(task, dateKey, isCoding) {
     const row = document.createElement('div');
     row.className = 'task-row' + (task.done ? ' done' : '') + (isCoding ? ' coding-row' : '');
+    const durTag = task.duration ? `<span class="duration-tag">${esc(task.duration)}</span>` : '';
     if (isCoding) {
       row.innerHTML = `
         <span class="task-check">&#10003;</span>
         <span class="task-text">${esc(task.text)}</span>
+        ${durTag}
         <button class="task-del" title="Remove">&#215;</button>`;
       row.addEventListener('click', e => { if (!e.target.closest('.task-del')) toggleCodingTask(dateKey, task.id); });
       row.querySelector('.task-del').addEventListener('click', e => { e.stopPropagation(); deleteCodingTask(dateKey, task.id); });
@@ -1034,6 +1058,7 @@
         <span class="task-check">&#10003;</span>
         <span class="task-text">${esc(task.text)}</span>
         <span class="cat-tag ${esc(task.category)}">${esc(tagLabel)}</span>
+        ${durTag}
         <button class="task-del" title="Remove">&#215;</button>`;
       row.addEventListener('click', e => { if (!e.target.closest('.task-del')) toggleTask(dateKey, task.id); });
       row.querySelector('.task-del').addEventListener('click', e => { e.stopPropagation(); deleteTask(dateKey, task.id); });
@@ -1145,12 +1170,18 @@
     const codingInput = document.createElement('input');
     codingInput.type = 'text'; codingInput.className = 'task-input';
     codingInput.placeholder = 'Add a coding task…'; codingInput.maxLength = 200;
+    const codingDurSel = document.createElement('select');
+    codingDurSel.className = 'cat-select';
+    [['', 'Time estimate'], ...DURATIONS.map(d => [d, d])].forEach(([v, l]) => {
+      const o = document.createElement('option'); o.value = v; o.textContent = l;
+      codingDurSel.appendChild(o);
+    });
     const codingBtn = document.createElement('button');
     codingBtn.className = 'add-btn coding-add-btn'; codingBtn.textContent = '+ Add';
-    const codingSubmit = () => { addCodingTask(key, codingInput.value); codingInput.value = ''; codingInput.focus(); };
+    const codingSubmit = () => { addCodingTask(key, codingInput.value, codingDurSel.value); codingInput.value = ''; codingDurSel.value = ''; codingInput.focus(); };
     codingBtn.addEventListener('click', codingSubmit);
     codingInput.addEventListener('keydown', e => { if (e.key === 'Enter') codingSubmit(); });
-    codingAddRow.appendChild(codingInput); codingAddRow.appendChild(codingBtn);
+    codingAddRow.appendChild(codingInput); codingAddRow.appendChild(codingDurSel); codingAddRow.appendChild(codingBtn);
     codingBlock.appendChild(codingAddRow);
 
     if (cList.length === 0) {
@@ -1188,13 +1219,19 @@
       customInput.classList.toggle('visible', select.value === 'other');
       if (select.value === 'other') customInput.focus(); else customInput.value = '';
     });
+    const durSel = document.createElement('select');
+    durSel.className = 'cat-select';
+    [['', 'Time estimate'], ...DURATIONS.map(d => [d, d])].forEach(([v, l]) => {
+      const o = document.createElement('option'); o.value = v; o.textContent = l;
+      durSel.appendChild(o);
+    });
     const addBtn = document.createElement('button');
     addBtn.className = 'add-btn'; addBtn.textContent = '+ Add';
-    const submit = () => { addTask(key, input.value, select.value, customInput.value); input.value = ''; customInput.value = ''; input.focus(); };
+    const submit = () => { addTask(key, input.value, select.value, customInput.value, durSel.value); input.value = ''; durSel.value = ''; customInput.value = ''; input.focus(); };
     addBtn.addEventListener('click', submit);
     input.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
     customInput.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
-    addRow.appendChild(input); addRow.appendChild(select); addRow.appendChild(addBtn);
+    addRow.appendChild(input); addRow.appendChild(select); addRow.appendChild(durSel); addRow.appendChild(addBtn);
     todoBlock.appendChild(addRow); todoBlock.appendChild(customInput);
 
     if (todo.length === 0) {
