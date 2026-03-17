@@ -717,6 +717,104 @@
 
     .coding-row { border-left-color: var(--blue) !important; }
 
+    /* Edit button */
+    .task-edit-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-sub);
+      font-size: 0.78rem;
+      padding: 2px 5px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity var(--transition), color var(--transition), background var(--transition);
+      line-height: 1;
+    }
+
+    .task-row:hover .task-edit-btn { opacity: 1; }
+
+    .task-edit-btn:hover {
+      color: var(--accent);
+      background: var(--pink-pale);
+      opacity: 1;
+    }
+
+    /* Inline edit mode */
+    .task-row.editing {
+      flex-wrap: wrap;
+      gap: 7px;
+      cursor: default;
+    }
+
+    .task-row.editing:hover {
+      transform: none;
+      border-color: var(--accent);
+    }
+
+    .task-edit-input {
+      flex: 1;
+      min-width: 120px;
+      padding: 6px 12px;
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(158,219,192,0.25);
+    }
+
+    .task-edit-select {
+      padding: 6px 10px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+      transition: border-color var(--transition);
+    }
+
+    .task-edit-select:focus { border-color: var(--accent); }
+
+    .task-save-btn {
+      padding: 6px 16px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background var(--transition);
+    }
+
+    .task-save-btn:hover { background: var(--accent-dark); }
+
+    .task-cancel-btn {
+      padding: 6px 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: none;
+      color: var(--text-muted);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .task-cancel-btn:hover { border-color: var(--accent); color: var(--text); }
+
     /* Duration tag */
     .duration-tag {
       font-size: 0.68rem;
@@ -1262,6 +1360,22 @@
     codingTasks[dateKey] = codingTasks[dateKey].filter(t => t.id !== id);
     save(); renderAll();
   }
+  function editTask(dateKey, id, newText, newCategory, newCustomLabel, newDuration) {
+    const t = (tasks[dateKey] || []).find(t => t.id === id);
+    if (!t) return;
+    t.text = newText.trim() || t.text;
+    t.category = newCategory;
+    t.customLabel = (newCategory === 'other' && newCustomLabel.trim()) ? newCustomLabel.trim() : undefined;
+    t.duration = newDuration || undefined;
+    save(); renderAll();
+  }
+  function editCodingTask(dateKey, id, newText, newDuration) {
+    const t = (codingTasks[dateKey] || []).find(t => t.id === id);
+    if (!t) return;
+    t.text = newText.trim() || t.text;
+    t.duration = newDuration || undefined;
+    save(); renderAll();
+  }
 
   /* ─── View Switching ─────────────────────────────────────────────────────── */
   function showWeekView() {
@@ -1281,27 +1395,123 @@
   function makeTaskRow(task, dateKey, isCoding) {
     const row = document.createElement('div');
     row.className = 'task-row' + (task.done ? ' done' : '') + (isCoding ? ' coding-row' : '');
-    const durTag = task.duration ? `<span class="duration-tag">${esc(task.duration)}</span>` : '';
-    if (isCoding) {
-      row.innerHTML = `
-        <span class="task-check">&#10003;</span>
-        <span class="task-text">${esc(task.text)}</span>
-        ${durTag}
-        <button class="task-del" title="Remove">&#215;</button>`;
-      row.addEventListener('click', e => { if (!e.target.closest('.task-del')) toggleCodingTask(dateKey, task.id); });
-      row.querySelector('.task-del').addEventListener('click', e => { e.stopPropagation(); deleteCodingTask(dateKey, task.id); });
-    } else {
-      const catObj   = CATEGORIES.find(c => c.key === task.category) || CATEGORIES[3];
-      const tagLabel = (task.category === 'other' && task.customLabel) ? task.customLabel : catObj.label;
-      row.innerHTML = `
-        <span class="task-check">&#10003;</span>
-        <span class="task-text">${esc(task.text)}</span>
-        <span class="cat-tag ${esc(task.category)}">${esc(tagLabel)}</span>
-        ${durTag}
-        <button class="task-del" title="Remove">&#215;</button>`;
-      row.addEventListener('click', e => { if (!e.target.closest('.task-del')) toggleTask(dateKey, task.id); });
-      row.querySelector('.task-del').addEventListener('click', e => { e.stopPropagation(); deleteTask(dateKey, task.id); });
+
+    function renderNormal() {
+      row.classList.remove('editing');
+      const currentDurTag = task.duration ? `<span class="duration-tag">${esc(task.duration)}</span>` : '';
+      if (isCoding) {
+        row.innerHTML = `
+          <span class="task-check">&#10003;</span>
+          <span class="task-text">${esc(task.text)}</span>
+          ${currentDurTag}
+          <button class="task-edit-btn" title="Edit task">&#9998;</button>
+          <button class="task-del" title="Remove">&#215;</button>`;
+        row.onclick = e => {
+          if (!e.target.closest('.task-del') && !e.target.closest('.task-edit-btn')) toggleCodingTask(dateKey, task.id);
+        };
+        row.querySelector('.task-del').addEventListener('click', e => { e.stopPropagation(); deleteCodingTask(dateKey, task.id); });
+        row.querySelector('.task-edit-btn').addEventListener('click', e => { e.stopPropagation(); renderEditMode(); });
+      } else {
+        const catObj   = CATEGORIES.find(c => c.key === task.category) || CATEGORIES[3];
+        const tagLabel = (task.category === 'other' && task.customLabel) ? task.customLabel : catObj.label;
+        row.innerHTML = `
+          <span class="task-check">&#10003;</span>
+          <span class="task-text">${esc(task.text)}</span>
+          <span class="cat-tag ${esc(task.category)}">${esc(tagLabel)}</span>
+          ${currentDurTag}
+          <button class="task-edit-btn" title="Edit task">&#9998;</button>
+          <button class="task-del" title="Remove">&#215;</button>`;
+        row.onclick = e => {
+          if (!e.target.closest('.task-del') && !e.target.closest('.task-edit-btn')) toggleTask(dateKey, task.id);
+        };
+        row.querySelector('.task-del').addEventListener('click', e => { e.stopPropagation(); deleteTask(dateKey, task.id); });
+        row.querySelector('.task-edit-btn').addEventListener('click', e => { e.stopPropagation(); renderEditMode(); });
+      }
     }
+
+    function renderEditMode() {
+      row.classList.add('editing');
+      row.innerHTML = '';
+
+      /* Text input */
+      const inp = document.createElement('input');
+      inp.type = 'text'; inp.className = 'task-edit-input';
+      inp.value = task.text; inp.maxLength = 200;
+
+      /* Duration select */
+      const durSel = document.createElement('select');
+      durSel.className = 'task-edit-select';
+      [['', 'No estimate'], ...DURATIONS.map(d => [d, d])].forEach(([v, l]) => {
+        const o = document.createElement('option');
+        o.value = v; o.textContent = l;
+        if (v === (task.duration || '')) o.selected = true;
+        durSel.appendChild(o);
+      });
+
+      /* Category select + custom label (regular tasks only) */
+      let catSel = null, customInp = null;
+      if (!isCoding) {
+        catSel = document.createElement('select');
+        catSel.className = 'task-edit-select';
+        CATEGORIES.forEach(c => {
+          const o = document.createElement('option');
+          o.value = c.key; o.textContent = c.label;
+          if (c.key === (task.category || 'other')) o.selected = true;
+          catSel.appendChild(o);
+        });
+        customInp = document.createElement('input');
+        customInp.type = 'text'; customInp.className = 'task-edit-input';
+        customInp.placeholder = 'Custom label…'; customInp.maxLength = 40;
+        customInp.value = task.customLabel || '';
+        customInp.style.display = task.category === 'other' ? 'block' : 'none';
+        customInp.style.flexBasis = '100%';
+        catSel.addEventListener('change', () => {
+          customInp.style.display = catSel.value === 'other' ? 'block' : 'none';
+        });
+      }
+
+      /* Save + cancel buttons */
+      const saveBtn = document.createElement('button');
+      saveBtn.className = 'task-save-btn'; saveBtn.textContent = 'Save';
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.className = 'task-cancel-btn'; cancelBtn.textContent = 'Cancel';
+
+      function doSave() {
+        const newText = inp.value.trim();
+        if (!newText) { inp.focus(); return; }
+        if (isCoding) {
+          task.text = newText;
+          task.duration = durSel.value || undefined;
+          editCodingTask(dateKey, task.id, newText, durSel.value);
+        } else {
+          editTask(dateKey, task.id, newText, catSel.value, customInp.value, durSel.value);
+        }
+      }
+
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter')  { e.preventDefault(); doSave(); }
+        if (e.key === 'Escape') { e.stopPropagation(); renderNormal(); }
+      });
+
+      saveBtn.addEventListener('click',   e => { e.stopPropagation(); doSave(); });
+      cancelBtn.addEventListener('click', e => { e.stopPropagation(); renderNormal(); });
+
+      row.appendChild(inp);
+      if (!isCoding && catSel) row.appendChild(catSel);
+      row.appendChild(durSel);
+      row.appendChild(saveBtn);
+      row.appendChild(cancelBtn);
+      if (!isCoding && customInp) row.appendChild(customInp);
+
+      /* Stop row click from toggling task while editing */
+      row.onclick = e => e.stopPropagation();
+
+      inp.focus();
+      inp.select();
+    }
+
+    renderNormal();
     return row;
   }
 
