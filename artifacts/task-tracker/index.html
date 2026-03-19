@@ -460,6 +460,15 @@
       color: var(--text-sub);
       background: var(--bg);
       transition: all var(--transition);
+      cursor: pointer;
+      padding: 0;
+      outline: none;
+    }
+
+    .pip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      transform: scale(1.1);
     }
 
     .pip.done {
@@ -473,6 +482,11 @@
       border-color: var(--blue-dark);
       color: #fff;
       box-shadow: 0 0 0 3px rgba(168,216,244,0.35);
+    }
+
+    .pip.selected-pip {
+      box-shadow: 0 0 0 3px var(--accent), 0 0 0 5px var(--pink-pale);
+      transform: scale(1.12);
     }
 
     .countdown-text {
@@ -529,8 +543,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0;
-      padding: 4px 0 8px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .ring-day-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .ring-svg {
@@ -541,15 +565,15 @@
     .ring-track {
       fill: none;
       stroke: var(--pink-pale);
-      stroke-width: 10;
+      stroke-width: 8;
     }
 
     .ring-fill {
       fill: none;
       stroke: var(--accent);
-      stroke-width: 10;
+      stroke-width: 8;
       stroke-linecap: round;
-      transform-origin: 60px 60px;
+      transform-origin: 45px 45px;
       transform: rotate(-90deg);
       transition: stroke-dashoffset 0.7s cubic-bezier(.4,0,.2,1), stroke 0.4s ease;
     }
@@ -560,7 +584,7 @@
 
     .ring-center-pct {
       font-family: 'Fredoka One', sans-serif;
-      font-size: 1.55rem;
+      font-size: 1.1rem;
       font-weight: 400;
       fill: var(--text);
       text-anchor: middle;
@@ -568,12 +592,12 @@
     }
 
     .ring-center-pct.complete {
-      font-size: 1.8rem;
+      font-size: 1.3rem;
     }
 
     .ring-center-label {
       font-family: 'Nunito', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.55rem;
       font-weight: 700;
       fill: var(--text-muted);
       text-anchor: middle;
@@ -1271,12 +1295,22 @@
     <p class="description-body">This tracker was built during a 5-day AI Bootcamp to help keep tabs on daily tasks, challenges, and progress throughout the program. Each day of the bootcamp brings new concepts, projects, and hands-on experience — this tool makes sure nothing gets missed along the way. Check off tasks as you complete them, stay organized day by day, and watch your progress build from Day 1 to Day 5.</p>
   </div>
 
-  <!-- Bootcamp Countdown -->
+  <!-- Bootcamp Countdown + Progress Ring -->
   <div class="countdown-box" id="countdownBox">
     <div class="countdown-pips" id="countdownPips"></div>
     <div class="countdown-text">
       <div class="countdown-day-label" id="countdownLabel"></div>
       <div class="countdown-days-left" id="countdownSub"></div>
+    </div>
+    <div class="ring-wrap" id="ringWrap">
+      <div class="ring-day-title" id="ringDayTitle">This Week</div>
+      <svg class="ring-svg" width="90" height="90" viewBox="0 0 90 90" id="ringSvg">
+        <circle class="ring-track" cx="45" cy="45" r="36"/>
+        <circle class="ring-fill"  cx="45" cy="45" r="36" id="ringFill"
+                stroke-dasharray="226.195" stroke-dashoffset="226.195"/>
+        <text class="ring-center-pct"   x="45" y="41" id="ringPct">0%</text>
+        <text class="ring-center-label" x="45" y="57" id="ringLabel">—</text>
+      </svg>
     </div>
   </div>
 
@@ -1284,16 +1318,6 @@
   <div class="completion-banner" id="completionBanner">
     <h2>You did it — Bootcamp Complete!</h2>
     <p>Five days of AI, five days of building, learning, and pushing through challenges. You showed up every single day and finished strong. That's something to be proud of. The skills you've picked up this week are just the beginning — go build something amazing.</p>
-  </div>
-
-  <div class="ring-wrap" id="ringWrap">
-    <svg class="ring-svg" width="120" height="120" viewBox="0 0 120 120" id="ringSvg">
-      <circle class="ring-track" cx="60" cy="60" r="52"/>
-      <circle class="ring-fill"  cx="60" cy="60" r="52" id="ringFill"
-              stroke-dasharray="326.726" stroke-dashoffset="326.726"/>
-      <text class="ring-center-pct" x="60" y="56" id="ringPct">0%</text>
-      <text class="ring-center-label" x="60" y="74" id="ringLabel">No tasks yet</text>
-    </svg>
   </div>
 
   <div class="week-nav">
@@ -1404,18 +1428,27 @@
     const pipsEl = document.getElementById('countdownPips');
     pipsEl.innerHTML = '';
     BOOTCAMP_DAYS.forEach((key, i) => {
-      const pip = document.createElement('div');
+      const pip = document.createElement('button');
       const dayNum = i + 1;
       pip.textContent = dayNum;
+      pip.title = `Day ${dayNum} progress`;
+      let cls = 'pip';
       if (dayIndex < 0 && todayKey > FRIDAY_KEY) {
-        pip.className = 'pip done'; /* all done after camp */
+        cls += ' done';
       } else if (i < dayIndex) {
-        pip.className = 'pip done';
+        cls += ' done';
       } else if (i === dayIndex) {
-        pip.className = 'pip active';
-      } else {
-        pip.className = 'pip';
+        cls += ' active';
       }
+      if (ringDayKey === key) cls += ' selected-pip';
+      pip.className = cls;
+      pip.addEventListener('click', () => {
+        /* Toggle: clicking the already-selected pip resets to week view */
+        ringDayKey   = ringDayKey === key ? null : key;
+        ringAnimated = false;
+        renderCountdown();
+        renderProgress();
+      });
       pipsEl.appendChild(pip);
     });
 
@@ -1563,7 +1596,8 @@
 
   /* ─── View Switching ─────────────────────────────────────────────────────── */
   function showWeekView() {
-    selectedDay = null;
+    selectedDay  = null;
+    ringDayKey   = null;
     ringAnimated = false;
     document.getElementById('weekView').style.display = 'flex';
     document.getElementById('dayView').style.display  = 'none';
@@ -1713,31 +1747,50 @@
     document.getElementById('weekLabel').textContent =
       `${MONTHS[f.getMonth()]} ${f.getDate()} – ${MONTHS[l.getMonth()]} ${l.getDate()}, ${l.getFullYear()}`;
   }
-  const RING_R   = 52;
-  const RING_C   = +(2 * Math.PI * RING_R).toFixed(3);   // 326.726
+  const RING_R   = 36;
+  const RING_C   = +(2 * Math.PI * RING_R).toFixed(3);   // 226.195
   let   ringAnimated = false;
+  let   ringDayKey   = null;   /* null = week view, string = specific bootcamp day */
+
+  function dayProgress(key) {
+    const list  = tasks[key]       || [];
+    const cList = codingTasks[key] || [];
+    const total = list.length + cList.length;
+    const done  = list.filter(t => t.done).length + cList.filter(t => t.done).length;
+    return { total, done };
+  }
 
   function renderProgress() {
-    const { total, done } = weekProgress();
-    const pct      = total === 0 ? 0 : Math.round(done / total * 100);
-    const complete = pct === 100;
-    const offset   = RING_C * (1 - pct / 100);
-
-    const fill     = document.getElementById('ringFill');
-    const pctEl    = document.getElementById('ringPct');
-    const labelEl  = document.getElementById('ringLabel');
+    const fill    = document.getElementById('ringFill');
+    const pctEl   = document.getElementById('ringPct');
+    const labelEl = document.getElementById('ringLabel');
+    const titleEl = document.getElementById('ringDayTitle');
 
     /* Guard: elements may not be present during onboarding */
     if (!fill || !pctEl || !labelEl) return;
 
-    /* Stroke-dasharray must match circumference */
+    /* Choose data source: specific day pip or full week */
+    let total, done, titleText;
+    if (ringDayKey) {
+      ({ total, done } = dayProgress(ringDayKey));
+      const date = dateFromKey(ringDayKey);
+      titleText = DAYS[date.getDay()];
+    } else {
+      ({ total, done } = weekProgress());
+      titleText = 'This Week';
+    }
+    if (titleEl) titleEl.textContent = titleText;
+
+    const pct      = total === 0 ? 0 : Math.round(done / total * 100);
+    const complete = pct === 100 && total > 0;
+    const offset   = RING_C * (1 - pct / 100);
+
     fill.setAttribute('stroke-dasharray', RING_C);
 
-    /* On first render: start from empty, pause, then animate to real value */
+    /* On first render: animate from 0 up to real value */
     if (!ringAnimated) {
       fill.style.transition = 'none';
       fill.setAttribute('stroke-dashoffset', RING_C);
-      /* Force reflow so the transition-none takes hold before we re-enable */
       fill.getBoundingClientRect();
       setTimeout(() => {
         fill.style.transition = '';
@@ -1748,7 +1801,6 @@
       fill.setAttribute('stroke-dashoffset', offset);
     }
 
-    /* 100% celebration state */
     fill.classList.toggle('complete', complete);
     pctEl.classList.toggle('complete', complete);
 
@@ -1758,7 +1810,7 @@
     } else {
       pctEl.textContent  = pct + '%';
       labelEl.textContent = total === 0 ? 'No tasks yet'
-                          : `${done} of ${total} done`;
+                          : `${done} of ${total}`;
     }
 
     document.getElementById('subtitle').textContent =
