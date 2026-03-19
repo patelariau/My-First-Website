@@ -213,8 +213,16 @@
 
     .ob-colors {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .color-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
     }
 
     .ob-color-btn {
@@ -233,6 +241,22 @@
     .ob-color-btn.selected {
       border-color: var(--text);
       box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--text);
+    }
+
+    .color-theme-name {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      text-align: center;
+      white-space: nowrap;
+      transition: color var(--transition);
+    }
+
+    .color-option:hover .color-theme-name,
+    .ob-color-btn.selected ~ .color-theme-name {
+      color: var(--text);
     }
 
     .ob-continue-btn {
@@ -2058,12 +2082,12 @@
 
   /* ─── Accent Colors ──────────────────────────────────────────────────────── */
   const ACCENT_COLORS = [
-    { name: 'Green',  hex: '#6EE7B7', dark: '#3DD6A0', pale: '#e0f8ee', ultra: '#f0fcf8', border: '#b8ecd8', bg: '#F2FAF6', text: '#1e3d2e', textMuted: '#6a9a80', textSub: '#9ac8b0' },
-    { name: 'Blue',   hex: '#60A5FA', dark: '#3B8DEF', pale: '#deeeff', ultra: '#f0f6ff', border: '#b8d4f8', bg: '#F2F6FA', text: '#1a2f4a', textMuted: '#5070a0', textSub: '#90b0d8' },
-    { name: 'Pink',   hex: '#F9A8C9', dark: '#F17BB0', pale: '#feeaf3', ultra: '#fff6fa', border: '#f8cce0', bg: '#FAF2F6', text: '#3d1a2e', textMuted: '#a06880', textSub: '#d098b0' },
-    { name: 'Purple', hex: '#7F77DD', dark: '#6059C8', pale: '#eceaff', ultra: '#f6f5ff', border: '#c4c0f0', bg: '#F6F4FA', text: '#1e1848', textMuted: '#7070a8', textSub: '#a8a8d0' },
-    { name: 'Red',    hex: '#F87171', dark: '#EF4444', pale: '#feecec', ultra: '#fff6f6', border: '#f8c4c4', bg: '#FAF2F2', text: '#3d1010', textMuted: '#a06060', textSub: '#d09090' },
-    { name: 'Orange', hex: '#FDBA74', dark: '#F99446', pale: '#fef3e2', ultra: '#fff8f2', border: '#f8d8b0', bg: '#FAF5F0', text: '#3d2008', textMuted: '#a07040', textSub: '#d0a870' },
+    { name: 'Forest',  hex: '#6EE7B7', dark: '#3DD6A0', pale: '#e0f8ee', ultra: '#f0fcf8', border: '#b8ecd8', bg: '#F2FAF6', text: '#1e3d2e', textMuted: '#6a9a80', textSub: '#9ac8b0' },
+    { name: 'Ocean',   hex: '#60A5FA', dark: '#3B8DEF', pale: '#deeeff', ultra: '#f0f6ff', border: '#b8d4f8', bg: '#F2F6FA', text: '#1a2f4a', textMuted: '#5070a0', textSub: '#90b0d8' },
+    { name: 'Blossom', hex: '#F9A8C9', dark: '#F17BB0', pale: '#feeaf3', ultra: '#fff6fa', border: '#f8cce0', bg: '#FAF2F6', text: '#3d1a2e', textMuted: '#a06880', textSub: '#d098b0' },
+    { name: 'Lavender',hex: '#7F77DD', dark: '#6059C8', pale: '#eceaff', ultra: '#f6f5ff', border: '#c4c0f0', bg: '#F6F4FA', text: '#1e1848', textMuted: '#7070a8', textSub: '#a8a8d0' },
+    { name: 'Cherry',  hex: '#F87171', dark: '#EF4444', pale: '#feecec', ultra: '#fff6f6', border: '#f8c4c4', bg: '#FAF2F2', text: '#3d1010', textMuted: '#a06060', textSub: '#d09090' },
+    { name: 'Sunset',  hex: '#FDBA74', dark: '#F99446', pale: '#fef3e2', ultra: '#fff8f2', border: '#f8d8b0', bg: '#FAF5F0', text: '#3d2008', textMuted: '#a07040', textSub: '#d0a870' },
   ];
 
   function accentByHex(hex) {
@@ -2097,16 +2121,27 @@
     container.innerHTML = '';
     const savedHex = localStorage.getItem('ob_color');
     ACCENT_COLORS.forEach(c => {
+      const wrap = document.createElement('div');
+      wrap.className = 'color-option';
+
       const btn = document.createElement('button');
       btn.className = 'ob-color-btn' + (savedHex === c.hex ? ' selected' : '');
       btn.style.background = c.hex;
       btn.title = c.name;
+
+      const label = document.createElement('span');
+      label.className = 'color-theme-name';
+      label.textContent = c.name;
+
       btn.addEventListener('click', () => {
         container.querySelectorAll('.ob-color-btn').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
         onSelect(c);
       });
-      container.appendChild(btn);
+
+      wrap.appendChild(btn);
+      wrap.appendChild(label);
+      container.appendChild(wrap);
     });
   }
 
