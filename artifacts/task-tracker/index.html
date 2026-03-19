@@ -756,6 +756,16 @@
       padding-bottom: 8px;
       border-bottom: 2px solid var(--border);
       margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-label-left {
+      display: flex;
+      align-items: center;
+      gap: 0;
     }
 
     .section-label .section-count {
@@ -764,6 +774,27 @@
       font-weight: 700;
       color: var(--text-sub);
       margin-left: 8px;
+    }
+
+    .section-clear-btn {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color var(--transition), border-color var(--transition), background var(--transition);
+      flex-shrink: 0;
+    }
+
+    .section-clear-btn:hover {
+      color: #e05555;
+      border-color: #f8c4c4;
+      background: #fff6f6;
     }
 
     .section-block {
@@ -1720,8 +1751,22 @@
 
     const codingLabel = document.createElement('div');
     codingLabel.className = 'section-label coding-label';
-    codingLabel.innerHTML = `Coding Tasks of the Day
-      <span class="section-count">${cList.filter(t => t.done).length} / ${cList.length} done</span>`;
+    codingLabel.innerHTML = `
+      <span class="section-label-left">Coding Tasks of the Day
+        <span class="section-count">${cList.filter(t => t.done).length} / ${cList.length} done</span>
+      </span>`;
+    if (cList.length > 0) {
+      const clearCoding = document.createElement('button');
+      clearCoding.className = 'section-clear-btn';
+      clearCoding.textContent = 'Clear all';
+      clearCoding.addEventListener('click', () => {
+        if (confirm('Clear all coding tasks for this day?')) {
+          codingTasks[key] = [];
+          save(); renderAll();
+        }
+      });
+      codingLabel.appendChild(clearCoding);
+    }
     codingBlock.appendChild(codingLabel);
 
     const codingAddRow = document.createElement('div');
@@ -1756,7 +1801,22 @@
     todoBlock.className = 'section-block';
     const todoLabel = document.createElement('div');
     todoLabel.className = 'section-label';
-    todoLabel.innerHTML = `To Do <span class="section-count">${todo.length} task${todo.length !== 1 ? 's' : ''}</span>`;
+    todoLabel.innerHTML = `
+      <span class="section-label-left">To Do
+        <span class="section-count">${todo.length} task${todo.length !== 1 ? 's' : ''}</span>
+      </span>`;
+    if (todo.length > 0) {
+      const clearTodo = document.createElement('button');
+      clearTodo.className = 'section-clear-btn';
+      clearTodo.textContent = 'Clear all';
+      clearTodo.addEventListener('click', () => {
+        if (confirm('Clear all to-do tasks for this day?')) {
+          tasks[key] = (tasks[key] || []).filter(t => t.done);
+          save(); renderAll();
+        }
+      });
+      todoLabel.appendChild(clearTodo);
+    }
     todoBlock.appendChild(todoLabel);
 
     const addRow = document.createElement('div');
@@ -1806,7 +1866,22 @@
     doneBlock.className = 'section-block';
     const doneLabel = document.createElement('div');
     doneLabel.className = 'section-label';
-    doneLabel.innerHTML = `Completed <span class="section-count">${done.length} task${done.length !== 1 ? 's' : ''}</span>`;
+    doneLabel.innerHTML = `
+      <span class="section-label-left">Completed
+        <span class="section-count">${done.length} task${done.length !== 1 ? 's' : ''}</span>
+      </span>`;
+    if (done.length > 0) {
+      const clearDone = document.createElement('button');
+      clearDone.className = 'section-clear-btn';
+      clearDone.textContent = 'Clear completed';
+      clearDone.addEventListener('click', () => {
+        if (confirm('Remove all completed tasks for this day?')) {
+          tasks[key] = (tasks[key] || []).filter(t => !t.done);
+          save(); renderAll();
+        }
+      });
+      doneLabel.appendChild(clearDone);
+    }
     doneBlock.appendChild(doneLabel);
 
     if (done.length === 0) {
